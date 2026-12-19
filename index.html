@@ -67,6 +67,8 @@
     }
     .nav-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
     .nav-btn.active { background: #fff; color: var(--primary); border-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-btn.ads-btn { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.16); color: #fde68a; font-weight: 700; }
+    .nav-btn.ads-btn.active { background: #f59e0b; color: #1a1204; border-color: #f59e0b; }
     .topbar-actions { display: flex; align-items: center; gap: 8px; }
     .excel-btn {
       display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
@@ -86,7 +88,7 @@
       border-top: 1px solid var(--border);
       box-shadow: 0 -4px 20px rgba(13, 74, 54, 0.10);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(6, 1fr); gap: 2px;
+      grid-template-columns: repeat(7, 1fr); gap: 1px;
     }
     .mb-btn {
       display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -354,6 +356,53 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* Ads Plan Tab & Page Preview Strip */
+    .page-thumb-strip { display: flex; gap: 5px; align-items: center; }
+    .page-thumb-item {
+      position: relative; width: 58px; height: 58px; border-radius: 8px; overflow: hidden;
+      border: 1.5px solid var(--border); cursor: pointer; flex-shrink: 0; background: #0f172a;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .page-thumb-item:hover { transform: scale(1.06); border-color: var(--accent); }
+    .page-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .page-thumb-item .mini-play {
+      position: absolute; bottom: 3px; right: 3px; background: rgba(245,158,11,0.95);
+      color: #093527; font-size: 9px; font-weight: 900; padding: 1px 4px; border-radius: 4px;
+    }
+    .ads-hero-banner {
+      background: linear-gradient(135deg, #093527 0%, #145c44 100%); color: #fff;
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
+      border-bottom: 3px solid #f59e0b; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center;
+    }
+    .strat-subnav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sub-pill {
+      background: #fff; border: 1px solid var(--border); color: var(--primary);
+      text-decoration: none; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 2px 8px rgba(13,74,54,0.05); transition: all 0.15s;
+    }
+    .sub-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .mode-toggle { display: inline-flex; background: #eef5f0; padding: 4px; border-radius: 999px; border: 1px solid var(--border); gap: 4px; }
+    .mode-btn {
+      border: none; background: transparent; padding: 7px 14px; border-radius: 999px;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(13,74,54,0.2); }
+    .funnel-card {
+      background: #f8faf9; border: 1px solid var(--border); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px;
+    }
+    .funnel-card h4 { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .mess-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 15px; font-size: 12.5px;
+    }
+    .chk-list { display: grid; gap: 8px; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 10px; background: #f8faf9; border: 1px solid var(--border);
+      padding: 11px 13px; border-radius: 10px; font-size: 13px; cursor: pointer; transition: all 0.15s;
+    }
+    .chk-item.done { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; text-decoration: line-through; opacity: 0.85; }
+    .chk-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+
     @media (max-width: 960px) {
       .grid-2 { grid-template-columns: 1fr; }
       .modal-body-grid { grid-template-columns: 1fr; }
@@ -381,6 +430,7 @@
         <button class="nav-btn" data-tab="landingpages">🌐 Landing Page (18+3)</button>
         <button class="nav-btn" data-tab="content30">📝 Content (30d)</button>
         <button class="nav-btn" data-tab="video30">🎥 KB Video (30d)</button>
+        <button class="nav-btn ads-btn" data-tab="adsplan">🎯 Kế Hoạch Ads</button>
       </nav>
       <div class="topbar-actions">
         <a class="excel-btn" href="./An_Thai_Hung_Doi_Thu_FB_Toan_VN_2026-12-19.xlsx" download>📥 Tải Excel 5 Sheet</a>
@@ -588,6 +638,7 @@
               <tr>
                 <th>#</th>
                 <th>Fanpage &amp; Page ID</th>
+                <th>Ảnh / Video QC (Bấm phóng to)</th>
                 <th>Phân khúc / Hệ thống</th>
                 <th>Ngách chính</th>
                 <th>Ads / VT</th>
@@ -690,6 +741,174 @@
       </div>
       <div class="scripts-grid" id="vidGrid"></div>
     </section>
+
+    <!-- ==================== TAB 7: KẾ HOẠCH FACEBOOK ADS (THEO MẪU HERBAFOOD) ==================== -->
+    <section id="tab-adsplan" class="tab-pane">
+      <div class="ads-hero-banner">
+        <div>
+          <div style="font-size:11.5px;font-weight:800;color:#fde68a;text-transform:uppercase;letter-spacing:0.04em;">🎯 Trung Tâm Điều Hành Facebook Ads B2B · An Thái Hưng OEM/ODM</div>
+          <div style="font-size:18px;font-weight:800;margin:3px 0;">Kế Hoạch Chạy Ads 4 Tuần, 4 Phễu Chuyển Đổi, Ngân Sách &amp; Luật Bật/Tắt</div>
+          <div style="font-size:12px;color:#d1fae5;">Xây dựng dựa trên dữ liệu 266 đối thủ toàn VN + kết quả soi trực tiếp Fanpage chính thức <strong>An Thái Hưng OEM &amp; ODM</strong> (ID: 103225598552736)</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-sm amber" href="./gia-cong-oem.html" target="_blank">🏭 LP Gia Công OEM ↗</a>
+          <a class="btn-sm amber" href="./bang-cong-thuc-tra.html" target="_blank">🌿 LP Mix Công Thức ↗</a>
+        </div>
+      </div>
+
+      <div class="strat-subnav">
+        <a class="sub-pill" href="#sec-audit-fp">🩺 Audit Fanpage Chính</a>
+        <a class="sub-pill" href="#sec-funnels">🎯 4 Phễu &amp; Messenger 3 Nút</a>
+        <a class="sub-pill" href="#sec-ads4w">📊 Lộ Trình Ads 4 Tuần</a>
+        <a class="sub-pill" href="#sec-finance">💰 Giá Trị ĐH, CAC &amp; Luật Bật/Tắt</a>
+        <a class="sub-pill" href="#sec-moq">📦 Tờ Trình MOQ 4 Bậc</a>
+        <a class="sub-pill" href="#sec-chk48">✅ Checklist 48h Triển Khai</a>
+      </div>
+
+      <!-- 7.0 AUDIT FANPAGE -->
+      <div id="sec-audit-fp" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🩺 Bắt Bệnh Fanpage Chính Thức: An Thái Hưng OEM &amp; ODM (Đã Soi Trực Tiếp 19/12/2026)</div>
+            <div class="card-sub">Phải xử lý xong 5 điểm nghẽn này trong 48 giờ đầu trước khi nạp ngân sách chạy Ads</div>
+          </div>
+          <a class="btn-sm primary" href="https://www.facebook.com/anthaihungoemodm" target="_blank" rel="noopener">Mở Fanpage Gốc ↗</a>
+        </div>
+        <div id="fanpageAuditBox"></div>
+      </div>
+
+      <!-- 7.1 FUNNELS & MESSENGER 3 BUTTONS -->
+      <div id="sec-funnels" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎯 Cấu Trúc 4 Phễu Facebook Ads B2B (Messenger Lọc 3 Nút + 2 Landing Page Gắn Pixel)</div>
+            <div class="card-sub">Bỏ Lead Form FB (tránh SĐT rác/nhầm mua lẻ 1 hộp) · Dùng Messenger 3 nút lọc + Landing Page chốt phiếu gửi Zalo 0888.757.919</div>
+          </div>
+        </div>
+        <div class="grid-2" id="adsFunnelsGrid" style="margin-bottom:14px;"></div>
+        <div class="mess-box" id="adsMessBox"></div>
+      </div>
+
+      <!-- 7.2 4-WEEK ADS ROADMAP -->
+      <div id="sec-ads4w" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📊 Lộ Trình Điều Phối Ngân Sách Ads 4 Tuần (20/12/2026 – 18/01/2027)</div>
+            <div class="card-sub">Bấm chuyển nhanh giữa 2 phương án ngân sách để xem KPI đầu ra &amp; dự toán dòng tiền</div>
+          </div>
+          <div class="mode-toggle" id="budgetModeToggle">
+            <button class="mode-btn active" data-mode="standard">💼 Phương án Chuẩn (36tr)</button>
+            <button class="mode-btn" data-mode="lean">🌱 Phương án Gọn (18tr)</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="adsPlanKpiGrid"></div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div style="background:#f8faf9;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">Biểu Đồ Dịch Chuyển Ngân Sách 4 Phễu Qua 4 Tuần (%)</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Tuần 1 phủ đầu Video Nhà máy thật &amp; Menu 8 ngách → Tuần 3–4 dồn lực Retarget chốt hợp đồng</div>
+            <div class="chart-box sm"><canvas id="chartWeeklyAds"></canvas></div>
+          </div>
+          <div style="background:#f8faf9;border:1px solid var(--border);border-radius:12px;padding:14px;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--primary);margin-bottom:4px;">⏱️ Nhịp Quản Trị Ads &amp; Đối Soát CRM Hằng Ngày</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">3 khung giờ cố định kiểm soát chất lượng Lead B2B &amp; tốc độ phản hồi Sale</div>
+            <div id="adsRoutineList" style="display:grid;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tuần &amp; Thời Gian</th>
+                <th>Ngân Sách</th>
+                <th>Tỷ Trọng 4 Phễu</th>
+                <th>Hành Động Kỹ Thuật Ads</th>
+                <th>KPI Đầu Ra Dự Kiến</th>
+              </tr>
+            </thead>
+            <tbody id="adsWeeksTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7.3 FINANCE & KILL/SCALE RULES -->
+      <div id="sec-finance" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">💰 Bài Toán Giá Trị Hợp Đồng B2B, Ngưỡng CAC &amp; Bộ Luật Bật/Tắt Ads</div>
+            <div class="card-sub">Đặc thù B2B OEM: Chỉ cần chốt 1–2 hợp đồng tiêu chuẩn (3.000–10.000 hộp) đã hoàn toàn bộ ngân sách Ads cả quý!</div>
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:var(--primary);margin-bottom:8px;">1. Khung Giá Trị Đơn Hàng &amp; Mức Chi Phí Chốt Hợp Đồng (CAC) Cho Phép</div>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Gói Hợp Đồng Gia Công</th>
+                <th>Giá Trị Đơn Hàng</th>
+                <th>Cấu Trúc Lợi Thế</th>
+                <th>CAC Hòa Vốn Tối Đa</th>
+                <th>CAC Mục Tiêu</th>
+                <th>Vai Trò Phễu</th>
+              </tr>
+            </thead>
+            <tbody id="cpaTableBody"></tbody>
+          </table>
+        </div>
+        <div style="font-size:13px;font-weight:800;color:var(--primary);margin-bottom:8px;">2. Bộ Luật Ngưỡng Bật / Tắt Quảng Cáo B2B (Đọc Số Sau 48–72h)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chỉ Số Theo Dõi</th>
+                <th>🟢 Scale (+20–30%)</th>
+                <th>🟡 Cảnh Báo / Tối Ưu</th>
+                <th>🔴 Tắt Ngay</th>
+              </tr>
+            </thead>
+            <tbody id="kpiRulesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7.4 MOQ PROPOSAL -->
+      <div id="sec-moq" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📦 Tờ Trình Đề Xuất Chính Sách MOQ 4 Bậc &amp; Vũ Khí Đánh Chặn Đối Thủ</div>
+            <div class="card-sub">Vừa đón được sóng KOC/Startup/Nhà thuốc từ 1.000 hộp (đánh chặn Mộc Tâm &amp; Thiên Phúc), vừa giữ tối ưu chuyền lớn</div>
+          </div>
+        </div>
+        <div id="moqSummaryBox" style="background:#eef5f0;border-left:4px solid var(--primary);padding:12px 14px;border-radius:10px;font-size:13px;margin-bottom:12px;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bậc MOQ</th>
+                <th>Sản Lượng / Lô</th>
+                <th>Tiến Độ Giao</th>
+                <th>Quyền Lợi &amp; Vũ Khí Hỗ Trợ Đối Tác</th>
+                <th>Vai Trò Cạnh Tranh</th>
+              </tr>
+            </thead>
+            <tbody id="moqTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7.5 48H CHECKLIST -->
+      <div id="sec-chk48" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">✅ Checklist 48 Giờ Chuẩn Bị Trước Khi Bấm Chạy Ads (Tự Lưu Tiến Độ)</div>
+            <div class="card-sub" id="chk48Progress">Đánh dấu từng mục đã hoàn thành ngay trên trình duyệt</div>
+          </div>
+        </div>
+        <div class="chk-list" id="checklist48hBox"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Mobile Bottom Navigation -->
@@ -700,6 +919,7 @@
     <button class="mb-btn" data-tab="landingpages"><span class="mb-ico">🌐</span><span>LP</span></button>
     <button class="mb-btn" data-tab="content30"><span class="mb-ico">📝</span><span>Content</span></button>
     <button class="mb-btn" data-tab="video30"><span class="mb-ico">🎥</span><span>Video</span></button>
+    <button class="mb-btn" data-tab="adsplan"><span class="mb-ico">🎯</span><span>Ads</span></button>
   </nav>
 
   <!-- Lightbox Modal -->
@@ -721,10 +941,12 @@
   <script src="./data/ads_data.js"></script>
   <script src="./data/content_data.js"></script>
   <script src="./data/video_scripts_30d.js"></script>
+  <script src="./data/ads_plan_data.js"></script>
   <script>
     const D = window.ATH_DATA;
     const C = window.ATH_CONTENT;
     const V = window.ATH_VIDEO_30D;
+    const P = window.ATH_ADS_PLAN;
 
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const showToast = msg => {
@@ -1026,7 +1248,16 @@
     document.getElementById('modalClose').addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
-    // 3. Competitor Pages Table
+    // 3. Competitor Pages Table (with up to 3 clickable ad preview images per page!)
+    const pagePreviewsMap = new Map();
+    for (const a of D.ads) {
+      if (!pagePreviewsMap.has(a.page_id)) pagePreviewsMap.set(a.page_id, []);
+      const arr = pagePreviewsMap.get(a.page_id);
+      if (arr.length < 3 && a.thumb && !arr.some(x => x.thumb === a.thumb)) {
+        arr.push({ id: a.id, thumb: a.thumb, hasVid: !!a.video });
+      }
+    }
+
     function renderPages() {
       const q = document.getElementById('pageSearch').value.trim().toLowerCase();
       const tier = document.getElementById('pageTier').value;
@@ -1046,21 +1277,21 @@
       else if (sort === 'days') list.sort((a,b) => b.max_days - a.max_days);
       else if (sort === 'new7') list.sort((a,b) => b.new_7d - a.new_7d || b.ad_count - a.ad_count);
 
-      document.getElementById('pagesResultCount').textContent = `Hiển thị ${list.length} / ${D.pages.length} fanpage đối thủ toàn Việt Nam`;
+      document.getElementById('pagesResultCount').textContent = `Hiển thị ${list.length} / ${D.pages.length} fanpage đối thủ toàn Việt Nam (bấm trực tiếp vào bất kỳ ảnh nào để phóng to / xem Video)`;
       document.getElementById('pagesTableBody').innerHTML = list.map((p, i) => {
         const tCls = p.tier === 'b2b_oem_tra' ? 'badge-b2b' : (p.tier === 'b2b_cafe_bot' ? 'badge-b2b2' : 'badge-b2c');
+        const previews = pagePreviewsMap.get(p.page_id) || [];
+        const stripHtml = previews.length
+          ? `<div class="page-thumb-strip">${previews.map(pr => `<div class="page-thumb-item" onclick="openAdModal('${pr.id}')" title="Bấm xem ảnh lớn / video"><img src="./${pr.thumb}" loading="lazy" alt="" />${pr.hasVid ? '<span class="mini-play">▶</span>' : ''}</div>`).join('')}</div>`
+          : `<span style="font-size:11px;color:var(--muted);">—</span>`;
         return `
           <tr>
             <td><strong>${i+1}</strong></td>
             <td>
-              <div style="display:flex;align-items:center;gap:8px;">
-                ${p.sample_thumb ? `<img src="./${p.sample_thumb}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;flex-shrink:0;" loading="lazy" />` : ''}
-                <div>
-                  <div style="font-weight:800;color:var(--primary);">${esc(p.page_name)}</div>
-                  <div style="font-size:11px;color:var(--muted);">ID: ${esc(p.page_id)}</div>
-                </div>
-              </div>
+              <div style="font-weight:800;color:var(--primary);">${esc(p.page_name)}</div>
+              <div style="font-size:11px;color:var(--muted);">ID: ${esc(p.page_id)}</div>
             </td>
+            <td>${stripHtml}</td>
             <td>
               <span class="badge ${tCls}">${esc(p.tier_label)}</span>
               ${p.cluster !== 'Độc lập' ? `<div style="font-size:11px;color:#92400e;font-weight:700;margin-top:3px;">${esc(p.cluster)}</div>` : ''}
@@ -1069,7 +1300,7 @@
             <td><strong>${p.ad_count}</strong> ads<br><span style="font-size:11px;color:var(--muted);">${p.total_variants} VT${p.new_7d ? ` · <b style="color:#dc2626;">+${p.new_7d} mới</b>` : ''}</span></td>
             <td><strong>${p.max_days}d</strong></td>
             <td style="font-size:11.5px;">${p.phones ? '📞 ' + esc(p.phones) : ''}${p.webs ? '<br>🌐 ' + esc(p.webs) : ''}</td>
-            <td style="font-size:11.5px;max-width:260px;color:#374151;">${esc(p.sample_hook.slice(0,115))}...</td>
+            <td style="font-size:11.5px;max-width:240px;color:#374151;">${esc(p.sample_hook.slice(0,105))}...</td>
             <td style="white-space:nowrap;">
               <button class="btn-sm primary" onclick="jumpToPage('${esc(p.page_name).replace(/'/g,"\\'")}')">Xem Ads</button>
               <a class="btn-sm amber" href="${esc(p.page_lib_url)}" target="_blank" rel="noopener">FB ↗</a>
@@ -1215,11 +1446,177 @@
     document.getElementById('vidSearch').addEventListener('input', renderVid30);
     document.getElementById('vidWeek').addEventListener('change', renderVid30);
 
+    // 7. Ads Plan Tab (HerbaFood Executive Structure adapted for An Thái Hưng B2B OEM)
+    let weeklyAdsChart = null;
+    let currentBudgetMode = 'standard';
+
+    function renderAdsPlan() {
+      // 7.0 Fanpage Audit
+      const fp = P.fanpageAudit;
+      document.getElementById('fanpageAuditBox').innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:12px;">
+          <div class="kpi-card"><div class="kpi-label">Fanpage Chính Thức</div><div class="kpi-val" style="font-size:17px;">${esc(fp.name)}</div><div class="kpi-sub">Page ID: ${esc(fp.pageId)}</div></div>
+          <div class="kpi-card amber"><div class="kpi-label">Quy Mô Follow</div><div class="kpi-val" style="font-size:17px;">18K Followers</div><div class="kpi-sub">${esc(fp.followers)}</div></div>
+          <div class="kpi-card danger"><div class="kpi-label">Quảng Cáo Hiện Tại</div><div class="kpi-val" style="font-size:20px;">${esc(fp.currentAds)}</div><div class="kpi-sub">Bài ảnh chữ mới chỉ đạt 0–2 like</div></div>
+          <div class="kpi-card info"><div class="kpi-label">Mỏ Vàng Reels Sẵn Có</div><div class="kpi-val" style="font-size:17px;">277K Views</div><div class="kpi-sub">${esc(fp.topReels)}</div></div>
+        </div>
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 14px;font-size:12.5px;">
+          <strong style="color:#991b1b;">🔧 5 Lỗi Cần Chỉnh Ngay Trên Fanpage Trước Khi Chạy Ads:</strong>
+          <ul style="padding-left:18px;margin-top:6px;display:grid;gap:4px;color:#374151;">
+            ${fp.urgentFixes.map(x => `<li>${esc(x)}</li>`).join('')}
+          </ul>
+        </div>`;
+
+      // 7.1 Funnels & Messenger 3 Buttons
+      document.getElementById('adsFunnelsGrid').innerHTML = P.funnels.map(f => `
+        <div class="funnel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-b2b">${esc(f.code)}</span>
+            <span class="badge badge-b2c">${esc(f.badge)}</span>
+          </div>
+          <h4>${esc(f.name)}</h4>
+          <div><strong>🎯 Target:</strong> ${esc(f.target)}</div>
+          <div><strong>📍 Đích đến:</strong> ${esc(f.destination)}</div>
+          <div><strong>🎬 Creative đề xuất:</strong> ${esc(f.creatives)}</div>
+          <div><strong>🎁 Offer mồi:</strong> <span style="color:var(--primary);font-weight:700;">${esc(f.offer)}</span></div>
+          <div style="background:#fff;border:1px solid #e5ece8;padding:8px 10px;border-radius:8px;color:#374151;">💡 <strong>Lý do thắng:</strong> ${esc(f.whyWin)}</div>
+        </div>`).join('');
+
+      const ms = P.messFilterScript;
+      document.getElementById('adsMessBox').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <strong style="color:#92400e;font-size:13.5px;">💬 Kịch Bản Tin Nhắn Chào 3 Nút Lọc Tự Động (Loại Khách Mua Lẻ 1 Hộp)</strong>
+          <button class="btn-sm primary" onclick="copyMessScript()">📋 Copy Kịch Bản Chào</button>
+        </div>
+        <div style="background:#fff;padding:10px 12px;border-radius:8px;border:1px solid #fde68a;margin-bottom:10px;"><em>"${esc(ms.greeting)}"</em></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;">
+          ${ms.buttons.map(b => `<div style="background:#fff;border:1px solid #e5ece8;border-radius:9px;padding:10px;"><div style="font-weight:800;color:var(--primary);margin-bottom:4px;">${esc(b.label)}</div><div style="font-size:12px;color:#4b5563;">→ Trả lời tự động: ${esc(b.autoReply)}</div></div>`).join('')}
+        </div>
+        <div style="margin-top:9px;font-size:12px;color:#78350f;">⚠️ <strong>Lưu ý vận hành:</strong> ${esc(ms.note)}</div>`;
+
+      window.copyMessScript = () => {
+        const txt = `TIN NHẮN CHÀO 3 NÚT LỌC B2B — AN THÁI HƯNG\n${ms.greeting}\n\n` + ms.buttons.map((b,i) => `Nút ${i+1}: ${b.label}\nTrả lời tự động: ${b.autoReply}`).join('\n\n');
+        copyText(txt);
+      };
+
+      // 7.2 Budget Modes & 4-Week Roadmap
+      function renderAdsWeeks() {
+        const m = P.budgetModes[currentBudgetMode];
+        const planKpis = [
+          { label: 'Tổng Ngân Sách 30 Ngày', val: m.totalBudget, sub: m.dailyAvg, cls: '' },
+          { label: 'Inbox B2B Đã Lọc (Dự kiến)', val: m.estLeads, sub: 'Qua 3 nút lọc loại khách mua lẻ', cls: 'info' },
+          { label: 'Mẫu Thử / Lịch Thăm Xưởng', val: m.estSamples, sub: 'Gửi mẫu tận nơi toàn quốc', cls: 'amber' },
+          { label: 'Hợp Đồng & Doanh Thu Dự Kiến', val: m.estDeals, sub: 'Ước tính: ' + m.estRevenue, cls: '' },
+        ];
+        document.getElementById('adsPlanKpiGrid').innerHTML = planKpis.map(k => `
+          <div class="kpi-card ${k.cls}"><div class="kpi-label">${esc(k.label)}</div><div class="kpi-val" style="font-size:21px;">${esc(k.val)}</div><div class="kpi-sub">${esc(k.sub)}</div></div>`).join('');
+
+        document.getElementById('adsWeeksTableBody').innerHTML = m.weeks.map(w => `
+          <tr>
+            <td><strong>${esc(w.week)}</strong></td>
+            <td><strong style="color:var(--primary);">${esc(w.daily)}</strong></td>
+            <td style="font-size:12px;">${esc(w.split)}</td>
+            <td style="font-size:12px;">${esc(w.actions)}</td>
+            <td style="font-size:12px;color:#065f46;font-weight:600;">${esc(w.kpi)}</td>
+          </tr>`).join('');
+
+        if (weeklyAdsChart) { weeklyAdsChart.destroy(); weeklyAdsChart = null; }
+        weeklyAdsChart = new Chart(document.getElementById('chartWeeklyAds'), {
+          type: 'bar',
+          data: {
+            labels: m.chartSplit.labels,
+            datasets: [
+              { label: 'C1 Video Nhà Máy', data: m.chartSplit.c1, backgroundColor: '#0d4a36', borderRadius: 3 },
+              { label: 'C2 Menu 8 Ngách/Nhà Thuốc', data: m.chartSplit.c2, backgroundColor: '#2563eb', borderRadius: 3 },
+              { label: 'C3 Bột/Ngũ Cốc/Quà DN', data: m.chartSplit.c3, backgroundColor: '#f59e0b', borderRadius: 3 },
+              { label: 'C4 Retarget Chốt HĐ', data: m.chartSplit.c4, backgroundColor: '#dc2626', borderRadius: 3 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } } },
+            scales: {
+              x: { stacked: true, grid: { display: false } },
+              y: { stacked: true, max: 100, ticks: { callback: v => v + '%' } }
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentBudgetMode = btn.dataset.mode;
+          document.querySelectorAll('#budgetModeToggle .mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderAdsWeeks();
+        });
+      });
+      renderAdsWeeks();
+
+      // Daily Routine
+      document.getElementById('adsRoutineList').innerHTML = P.adsRoutine.map(r => `
+        <div style="background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:12px;">
+          <div style="font-weight:800;color:var(--primary);margin-bottom:3px;">🕒 ${esc(r.time)}</div>
+          <div><strong>Ads:</strong> ${esc(r.ads)}</div>
+          <div><strong>Kiểm soát:</strong> ${esc(r.control)}</div>
+        </div>`).join('');
+
+      // 7.3 CPA & Kill/Scale Rules
+      document.getElementById('cpaTableBody').innerHTML = P.cpaPackages.map(x => `
+        <tr>
+          <td><strong>${esc(x.pkg)}</strong></td>
+          <td><strong style="color:var(--primary);">${esc(x.rev)}</strong></td>
+          <td>${esc(x.cost)}</td>
+          <td><strong>${esc(x.be)}</strong></td>
+          <td style="color:#166534;font-weight:700;">${esc(x.target)}</td>
+          <td><span class="badge ${x.cls==='green'?'badge-b2b':(x.cls==='gold'?'badge-b2c':'badge-b2b2')}">${esc(x.role)}</span></td>
+        </tr>`).join('');
+
+      document.getElementById('kpiRulesTableBody').innerHTML = P.kpiRules.map(r => `
+        <tr>
+          <td><strong>${esc(r.metric)}</strong></td>
+          <td><span class="badge badge-b2b">🟢 ${esc(r.good)}</span></td>
+          <td><span class="badge badge-b2c">🟡 ${esc(r.warn)}</span></td>
+          <td><span class="badge badge-hot">🔴 ${esc(r.stop)}</span></td>
+        </tr>`).join('');
+
+      // 7.4 MOQ Proposal
+      document.getElementById('moqSummaryBox').textContent = P.moqProposal.summary;
+      document.getElementById('moqTableBody').innerHTML = P.moqProposal.tiers.map(t => `
+        <tr>
+          <td><strong>${esc(t.tier)}</strong></td>
+          <td><strong style="color:var(--primary);">${esc(t.moq)}</strong></td>
+          <td>${esc(t.leadtime)}</td>
+          <td style="font-size:12px;">${esc(t.perks)}</td>
+          <td style="font-size:12px;color:#92400e;font-weight:600;">${esc(t.role)}</td>
+        </tr>`).join('');
+
+      // 7.5 Checklist 48h (localStorage)
+      const CHK_KEY = 'ath_ads_chk48_v1';
+      let doneMap = {};
+      try { doneMap = JSON.parse(localStorage.getItem(CHK_KEY) || '{}'); } catch {}
+      function renderChk48() {
+        const doneCnt = P.checklist48h.filter(c => doneMap[c.id]).length;
+        document.getElementById('chk48Progress').textContent = `Tiến độ: ${doneCnt} / ${P.checklist48h.length} hạng mục đã hoàn thành (tự động lưu trên máy anh)`;
+        document.getElementById('checklist48hBox').innerHTML = P.checklist48h.map(c => `
+          <label class="chk-item ${doneMap[c.id] ? 'done' : ''}">
+            <input type="checkbox" ${doneMap[c.id] ? 'checked' : ''} onchange="toggleAthChk('${c.id}')" />
+            <span>${esc(c.text)}</span>
+          </label>`).join('');
+      }
+      window.toggleAthChk = id => {
+        if (doneMap[id]) delete doneMap[id]; else doneMap[id] = true;
+        try { localStorage.setItem(CHK_KEY, JSON.stringify(doneMap)); } catch {}
+        renderChk48();
+      };
+      renderChk48();
+    }
+
     // Initial Renders
     renderAds();
     renderPages();
     renderContent30();
     renderVid30();
+    renderAdsPlan();
   </script>
 </body>
 </html>
