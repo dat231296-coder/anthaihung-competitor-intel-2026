@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#093527" />
+  <title>An Thái Hưng · Nhà Máy Gia Công Trà Túi Lọc, Ngũ Cốc, Bột Rau &amp; Cao Dược Liệu OEM/ODM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --primary: #093527;
+      --primary-2: #145c44;
+      --accent: #d97706;
+      --accent-2: #f59e0b;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #dce6df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .nav {
+      position: sticky; top: 0; z-index: 40; background: rgba(9,53,39,0.96); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(245,158,11,0.35);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .nav-brand { color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .nav-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #d1fae5; text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-cta { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a1204 !important; font-weight: 800 !important; padding: 8px 16px !important; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, rgba(245,158,11,0.20), transparent 45%),
+                  linear-gradient(135deg, #072b20 0%, #0d4a36 60%, #145c44 100%);
+      color: #fff; padding: 56px 20px 64px;
+    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 32px; align-items: center; }
+    .eyebrow {
+      display: inline-block; background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.5);
+      color: #fde68a; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.2; margin-bottom: 14px; letter-spacing: -0.02em; }
+    .hero h1 span { color: #fbbf24; }
+    .hero p.lead { font-size: 15.5px; color: #d1fae5; margin-bottom: 22px; max-width: 580px; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+    .metric {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 12px 10px; text-align: center;
+    }
+    .metric strong { display: block; font-size: 20px; color: #fbbf24; font-weight: 800; }
+    .metric span { font-size: 11px; color: #d1fae5; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 14px;
+      text-decoration: none; cursor: pointer; border: none; font-family: inherit; transition: transform 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #1a1204; box-shadow: 0 6px 20px rgba(245,158,11,0.35); }
+    .btn-outline { background: rgba(255,255,255,0.10); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    /* Hero Form Card */
+    .hero-form {
+      background: #fff; color: var(--text); border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28); border-top: 4px solid #f59e0b;
+    }
+    .hero-form h3 { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .hero-form .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #374151; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-family: inherit; font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,74,54,0.12); }
+
+    /* Sections */
+    .section { max-width: 1180px; margin: 0 auto; padding: 52px 20px; }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
+    .sec-head .tag { display: inline-block; background: #dcfce7; color: #14532d; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .sec-head h2 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: 0 4px 18px rgba(13,74,54,0.05);
+    }
+    .box h3 { font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .box p, .box li { font-size: 13.5px; color: #374151; }
+    .box ul { padding-left: 18px; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .ico { font-size: 28px; margin-bottom: 8px; display: block; }
+
+    /* Process 11 steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .step-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--primary);
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 999px; background: var(--primary); color: #fbbf24;
+      display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+
+    /* Comparison Table */
+    .compare-wrap { overflow-x: auto; background: #fff; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 4px 18px rgba(13,74,54,0.05); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 13px 16px; border-bottom: 1px solid #edf2ef; text-align: left; }
+    th { background: var(--primary); color: #fff; font-weight: 700; }
+    td.ath-col { background: #f0fdf4; font-weight: 700; color: #14532d; }
+
+    /* Partners */
+    .partner-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+    .partner-pill {
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 9px 18px; font-weight: 800; font-size: 13.5px; color: var(--primary);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .partner-pill.star { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+
+    /* Footer */
+    footer { background: #072b20; color: #d1fae5; padding: 36px 20px; font-size: 13px; }
+    .foot-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    footer h4 { color: #fbbf24; margin-bottom: 8px; font-size: 15px; }
+
+    .result-box { display: none; margin-top: 12px; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 10px; padding: 12px; font-size: 12.5px; color: #065f46; }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">🌿 AN THÁI HƯNG · OEM/ODM</a>
+      <nav class="nav-links">
+        <a href="./index.html">← Dashboard Đối Thủ</a>
+        <a href="./bang-cong-thuc-tra.html">🌿 Menu 8 Ngách Trà</a>
+        <a href="./danh-gia-chien-luoc.html">📋 Đánh Giá Chiến Lược</a>
+        <a href="#dang-ky" class="nav-cta">📞 0888.757.919</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">CÔNG TY CP ĐẦU TƯ THƯƠNG MẠI XNK THÁI HƯNG · MST 1001015748 · TỪ 2011</span>
+        <h1>Nhà Máy Gia Công <span>Trà Túi Lọc, Ngũ Cốc, Bột Rau &amp; Cao Dược Liệu</span> Trọn Gói A–Z</h1>
+        <p class="lead">Tự chủ 251 ha vùng nguyên liệu tại 10 tỉnh, sở hữu 2 nhà máy 35.000 m² chuẩn ISO 22000 – GMP Thực phẩm Codex – HACCP – đăng ký FDA Mỹ cùng cố vấn R&amp;D PGS.TS Nguyễn Thượng Dong (Nguyên Viện trưởng Viện Dược Liệu).</p>
+        <div class="hero-metrics">
+          <div class="metric"><strong>35.000 m²</strong><span>2 Nhà máy + NM3 Lâm Đồng</span></div>
+          <div class="metric"><strong>150 Máy</strong><span>45 gói/phút · 10 tấn/ngày</span></div>
+          <div class="metric"><strong>251 ha</strong><span>Vùng trồng &amp; bao tiêu 10 tỉnh</span></div>
+          <div class="metric"><strong>10–15 Ngày</strong><span>Cam kết giao đơn &gt;50.000 SP</span></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#dang-ky" class="btn btn-gold">🎁 Nhận Bộ Mẫu Thử &amp; Báo Giá</a>
+          <a href="./bang-cong-thuc-tra.html" class="btn btn-outline">🌿 Tự Chọn &amp; Mix 40+ Vị Trà →</a>
+        </div>
+      </div>
+
+      <div class="hero-form" id="dang-ky">
+        <h3>Đăng Ký Nhận Mẫu Thử &amp; Báo Giá Nhà Máy</h3>
+        <p class="sub">Miễn phí tư vấn phối vị R&amp;D · Hỗ trợ thiết kế bao bì &amp; Tự công bố 20–25 ngày</p>
+        <form id="oemForm">
+          <div class="field">
+            <label>Họ tên / Tên thương hiệu *</label>
+            <input type="text" id="fName" required placeholder="VD: Anh Tuấn - Thương hiệu Trà Mộc..." />
+          </div>
+          <div class="field">
+            <label>Số điện thoại / Zalo *</label>
+            <input type="tel" id="fPhone" required placeholder="09xx.xxx.xxx" />
+          </div>
+          <div class="field">
+            <label>Dòng sản phẩm muốn gia công</label>
+            <select id="fLine">
+              <option>Trà túi lọc thảo mộc (trần / tam giác / có chỉ)</option>
+              <option>Bột rau củ sấy hòa tan / Cao dược liệu (gói stick)</option>
+              <option>Ngũ cốc dinh dưỡng 3in1 / Sữa hạt</option>
+              <option>Cà phê hòa tan / Cà phê thảo mộc</option>
+              <option>Thảo mộc xông tắm / Muối ngâm chân Spa</option>
+              <option>Nhiều dòng sản phẩm kết hợp</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Sản lượng dự kiến lô đầu</label>
+            <select id="fQty">
+              <option>Lô thử nghiệm (1.000 – 3.000 hộp)</option>
+              <option>Lô tiêu chuẩn (5.000 – 20.000 hộp)</option>
+              <option>Lô công nghiệp (20.000 – 50.000+ hộp)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nhu cầu cụ thể (ngách bệnh, loại túi, công bố...)</label>
+            <textarea id="fNote" rows="2" placeholder="VD: Mix trà cà gai leo + rau má túi tam giác, cần làm trọn gói công bố..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">📩 Tạo Phiếu Yêu Cầu &amp; Gửi Zalo Nhà Máy</button>
+        </form>
+        <div class="result-box" id="formResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Lines -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="tag">4 LINE SẢN XUẤT CHỦ LỰC ĐƯỢC CẤP PHÉP GMP CODEX &amp; HACCP</span>
+      <h2>Đa Dạng Dòng Sản Phẩm — Chỉ Cần 1 Nhà Máy Duy Nhất</h2>
+      <p>Hệ thống máy chiết xuất 500 kg/giờ, sao/sấy/nghiền siêu mịn và 150 máy đóng gói tự động đáp ứng trọn vẹn mọi phân khúc từ đại trà đến xuất khẩu.</p>
+    </div>
+    <div class="grid-4">
+      <div class="box">
+        <span class="ico">🍵</span>
+        <h3>1. Trà Túi Lọc (3 Chuẩn)</h3>
+        <p>Đáp ứng đủ cả 3 phân khúc giá vốn &amp; định vị thương hiệu:</p>
+        <ul>
+          <li><strong>Túi lọc trần:</strong> Tối ưu giá vốn, hợp bán combo chạy ads.</li>
+          <li><strong>Túi lọc có chỉ &amp; tem:</strong> Chuẩn siêu thị, nhà thuốc, văn phòng.</li>
+          <li><strong>Túi lọc tam giác (Pyramid):</strong> Phân khúc cao cấp, quà tặng, xuất khẩu.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="ico">🥬</span>
+        <h3>2. Bột Rau &amp; Cao Dược Liệu</h3>
+        <p>Công nghệ chiết xuất 500 kg/h &amp; sấy/nghiền siêu mịn giữ màu xanh tự nhiên:</p>
+        <ul>
+          <li>Bột cần tây, rau má, diếp cá mix sâm tố nữ/cỏ ngọt.</li>
+          <li>Trà thảo mộc hòa tan dạng gói stick tiện lợi.</li>
+          <li>Nguyên liệu dạng cao thảo mộc cô đặc.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="ico">🥣</span>
+        <h3>3. Ngũ Cốc &amp; Cà Phê Stick</h3>
+        <p>Đã kiểm chứng năng lực qua đơn hàng gia công cho các thương hiệu đầu ngành:</p>
+        <ul>
+          <li>Ngũ cốc dinh dưỡng 3in1, bột hạt, thực phẩm bổ sung vi chất dạng bột.</li>
+          <li>Cà phê hòa tan sầu riêng, cà phê thảo mộc, cà phê 3in1 gói stick.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <span class="ico">🧖‍♀️</span>
+        <h3>4. Thảo Mộc Spa &amp; Nông Sản</h3>
+        <p>Bộ sản phẩm bán kèm biên lãi cao cho chuỗi Spa, trị liệu cổ truyền &amp; quà tặng:</p>
+        <ul>
+          <li>Thảo mộc xông &amp; tắm đóng túi lọc lớn 20g tiện sạch.</li>
+          <li>Muối thảo dược ngâm chân đóng hộp thương hiệu riêng.</li>
+          <li>Nông sản sấy khô đóng túi zip (táo đỏ Hòa Điền...).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="section" style="padding-top:10px;">
+    <div class="sec-head">
+      <span class="tag">LỢI THẾ CẠNH TRANH KHÓ SAO CHÉP</span>
+      <h2>An Thái Hưng Khác Gì So Với Xưởng Gia Công Thương Mại Nhỏ Lẻ?</h2>
+    </div>
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu chí thẩm định</th>
+            <th>Nhà Máy An Thái Hưng (Thái Hưng JSC)</th>
+            <th>Xưởng nhỏ / Trung gian thương mại</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Vùng nguyên liệu</strong></td>
+            <td class="ath-col">✅ Tự chủ 251 ha (24 ha trang trại + 227 ha liên kết 10 tỉnh), giữ giá ổn định quanh năm</td>
+            <td>❌ Thu mua trôi nổi ngoài chợ đầu mối, giá biến động mạnh theo mùa</td>
+          </tr>
+          <tr>
+            <td><strong>Năng lực nhà máy &amp; Tốc độ</strong></td>
+            <td class="ath-col">✅ 2 nhà máy 35.000 m² + 150 máy đóng gói (10 tấn/ngày) · Giao 10–12 ngày (&lt;50.000 SP)</td>
+            <td>❌ 2–5 máy thủ công, đơn lớn bị tắc hàng 30–45 ngày</td>
+          </tr>
+          <tr>
+            <td><strong>Đội ngũ R&amp;D &amp; QA/QC</strong></td>
+            <td class="ath-col">✅ PGS.TS Nguyễn Thượng Dong (Nguyên Viện trưởng Viện Dược Liệu) + 7 QA/QC chuyên môn</td>
+            <td>❌ Trộn công thức theo cảm tính, chất lượng không đồng đều giữa các lô</td>
+          </tr>
+          <tr>
+            <td><strong>Chứng nhận &amp; Pháp lý</strong></td>
+            <td class="ath-col">✅ ISO 22000:2018 · GMP Thực phẩm Codex · HACCP TCVN 5603:2023 · Đăng ký FDA Mỹ · VAT 100%</td>
+            <td>❌ Thiếu giấy tờ chuẩn, rủi ro bị sàn TMĐT khóa gian hàng hoặc kiểm tra thị trường</td>
+          </tr>
+          <tr>
+            <td><strong>Dịch vụ trọn gói ODM</strong></td>
+            <td class="ath-col">✅ Thiết kế bao bì + Kiểm nghiệm &amp; Tự công bố (20–25 ngày) + Vận chuyển + Định hướng thương mại</td>
+            <td>❌ Khách tự lo giấy tờ, bao bì rời rạc, tốn thời gian &amp; chi phí phát sinh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 11 Steps & Partners -->
+  <section class="section" style="padding-top:10px;">
+    <div class="sec-head">
+      <span class="tag">QUY TRÌNH 11 BƯỚC KHÉP KÍN CHUẨN GMP</span>
+      <h2>Kiểm Soát Nghiêm Ngặt Từ Đầu Vào Tới Kho Bảo Quản Độ Ẩm &lt; 70%</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item"><span class="step-num">1</span>Sàng lọc nguyên liệu</div>
+      <div class="step-item"><span class="step-num">2</span>Sao chuẩn hương vị</div>
+      <div class="step-item"><span class="step-num">3</span>Nghiền chuẩn cỡ hạt</div>
+      <div class="step-item"><span class="step-num">4</span>Phối trộn công nghiệp</div>
+      <div class="step-item"><span class="step-num">5</span>Cấp liệu khép kín</div>
+      <div class="step-item"><span class="step-num">6</span>Đóng túi lọc tự động</div>
+      <div class="step-item"><span class="step-num">7</span>Chiếu tia UV diệt khuẩn</div>
+      <div class="step-item"><span class="step-num">8</span>Đóng túi bạc chống ẩm</div>
+      <div class="step-item"><span class="step-num">9</span>Đóng hộp thành phẩm</div>
+      <div class="step-item"><span class="step-num">10</span>Hoàn thiện màng co/tem</div>
+      <div class="step-item"><span class="step-num">11</span>Nhập kho GMP (&lt;70%)</div>
+    </div>
+
+    <div class="box" style="margin-top:28px;text-align:center;">
+      <span class="tag" style="display:inline-block;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:8px;">BẢO CHỨNG THỰC TẾ</span>
+      <h3 style="font-size:20px;">Được Tin Chọn Bởi Các Thương Hiệu &amp; Hệ Thống Tiêu Biểu Toàn Quốc</h3>
+      <div class="partner-pills">
+        <span class="partner-pill star">⭐ Vinasoy (Ngũ cốc 3in1)</span>
+        <span class="partner-pill star">⭐ Sen Tài Thu</span>
+        <span class="partner-pill star">⭐ Tratosa</span>
+        <span class="partner-pill star">⭐ Mailands</span>
+        <span class="partner-pill">Nam Y Đường</span>
+        <span class="partner-pill">An Mộc Nam</span>
+        <span class="partner-pill">Tâm Đạo</span>
+        <span class="partner-pill">An Gia Bảo</span>
+        <span class="partner-pill">Hợp Sơn</span>
+        <span class="partner-pill">Lam Chi</span>
+        <span class="partner-pill">AOM</span>
+        <span class="partner-pill">Haty</span>
+        <span class="partner-pill">SevenTea+</span>
+        <span class="partner-pill">Mộc Diệu Vị</span>
+        <span class="partner-pill">Minh Ha Group</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <h4>CÔNG TY CP ĐẦU TƯ THƯƠNG MẠI XNK THÁI HƯNG</h4>
+        <p>Thương hiệu: An Thái Hưng — Thảo mộc thuận tự nhiên<br>Mã số doanh nghiệp: 1001015748 · Vốn điều lệ: 60 tỷ đồng</p>
+      </div>
+      <div>
+        <h4>Hệ Thống Nhà Máy &amp; Văn Phòng</h4>
+        <p>🏭 Trụ sở &amp; NM1 (7.000 m²): Cụm CN Quỳnh Giao, xã Minh Thọ, Hưng Yên<br>
+           🏭 Nhà máy 2 (28.000 m²): Thôn Bến Hiệp, xã Minh Thọ, Hưng Yên<br>
+           🏗️ Nhà máy 3: KCN Tâm Thắng, Cư Jút, Lâm Đồng (đang xây dựng)<br>
+           🏢 VP Hà Nội: Số 32 ngõ 75 Nguyễn Xiển, Hà Nội</p>
+      </div>
+      <div>
+        <h4>Liên Hệ Đặt Lịch Tham Quan &amp; Báo Giá</h4>
+        <p>📞 Hotline / Zalo: <strong>0888.757.919</strong> | ĐT: 02273.911.388<br>
+           ✉️ Email: anthaihunggroup@gmail.com<br>
+           🌐 Website: anthaihunggroup.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('oemForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const phone = document.getElementById('fPhone').value.trim();
+      const line = document.getElementById('fLine').value;
+      const qty = document.getElementById('fQty').value;
+      const note = document.getElementById('fNote').value.trim();
+      const summary = `YÊU CẦU GIA CÔNG AN THÁI HƯNG\n- Khách hàng: ${name}\n- SĐT/Zalo: ${phone}\n- Dòng SP: ${line}\n- Sản lượng dự kiến: ${qty}\n- Ghi chú: ${note || 'Cần tư vấn công thức & gửi mẫu thử'}`;
+      navigator.clipboard?.writeText(summary).catch(()=>{});
+      const box = document.getElementById('formResult');
+      box.style.display = 'block';
+      box.innerHTML = `✅ <strong>Đã tạo phiếu &amp; copy nội dung yêu cầu!</strong><br>Bấm nút bên dưới để mở Zalo Nhà máy (<strong>0888.757.919</strong>) và dán gửi ngay:<br><a href="https://zalo.me/0888757919" target="_blank" class="btn btn-gold" style="margin-top:8px;padding:9px 14px;font-size:12.5px;">💬 Mở Zalo 0888.757.919 Gửi Ngay ↗</a>`;
+    });
+  </script>
+</body>
+</html>

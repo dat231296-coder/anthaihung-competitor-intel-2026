@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#093527" />
+  <title>An Thái Hưng · Menu 8 Nhóm Trà Thảo Mộc &amp; Công Cụ Tự Mix Công Thức Độc Quyền</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f4f7f5; --surface:#fff; --primary:#093527; --primary-2:#145c44; --accent:#d97706; --text:#111827; --muted:#5b6770; --border:#dce6df; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Be Vietnam Pro',sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .nav { position:sticky; top:0; z-index:40; background:#093527; border-bottom:2px solid rgba(245,158,11,0.45); }
+    .nav-inner { max-width:1320px; margin:0 auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .nav a { color:#d1fae5; text-decoration:none; font-size:13px; font-weight:700; }
+    .nav-brand { font-size:15.5px !important; color:#fff !important; }
+    .hero { background:linear-gradient(135deg,#093527,#145c44); color:#fff; padding:34px 20px; text-align:center; }
+    .hero h1 { font-size:clamp(22px,3.2vw,34px); font-weight:800; margin-bottom:8px; }
+    .hero h1 span { color:#fbbf24; }
+    .hero p { font-size:14px; color:#d1fae5; max-width:740px; margin:0 auto; }
+
+    .layout { max-width:1320px; margin:0 auto; padding:24px 20px 60px; display:grid; grid-template-columns:1.55fr 0.85fr; gap:20px; align-items:start; }
+    .groups-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+    .group-card { background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; box-shadow:0 4px 16px rgba(13,74,54,0.05); }
+    .group-head { background:#145c44; color:#fff; padding:11px 14px; font-weight:800; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; }
+    .group-head span.cnt { background:rgba(255,255,255,0.18); font-size:11px; padding:2px 8px; border-radius:999px; }
+    .herb-list { padding:10px; display:flex; flex-direction:column; gap:6px; }
+    .herb-btn {
+      display:flex; align-items:center; justify-content:space-between; width:100%;
+      padding:8px 11px; border-radius:9px; border:1px solid #e5ece8; background:#f9fbf9;
+      font-family:inherit; font-size:13px; font-weight:600; color:var(--text); cursor:pointer; transition:all 0.14s; text-align:left;
+    }
+    .herb-btn:hover { border-color:var(--primary); background:#eef5f0; }
+    .herb-btn.selected { background:#093527; color:#fff; border-color:#093527; }
+    .herb-btn.selected .chk { color:#fbbf24; }
+
+    /* Sticky Builder */
+    .builder {
+      position:sticky; top:70px; background:#fff; border:1px solid var(--border); border-top:4px solid #f59e0b;
+      border-radius:16px; padding:20px; box-shadow:0 10px 30px rgba(13,74,54,0.10);
+    }
+    .builder h2 { font-size:17px; font-weight:800; color:var(--primary); margin-bottom:4px; }
+    .builder p.sub { font-size:12px; color:var(--muted); margin-bottom:14px; }
+    .selected-chips { display:flex; flex-wrap:wrap; gap:6px; min-height:46px; padding:10px; background:#f8faf9; border:1px dashed #cbd5e1; border-radius:10px; margin-bottom:12px; }
+    .chip { background:#dcfce7; color:#14532d; font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; display:inline-flex; align-items:center; gap:5px; }
+    .chip button { background:none; border:none; color:#991b1b; font-weight:800; cursor:pointer; font-size:13px; }
+    .field { margin-bottom:10px; }
+    .field label { display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:#374151; }
+    .field select, .field input { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:9px; font-family:inherit; font-size:13px; }
+    .preview-box {
+      background:#093527; color:#d1fae5; padding:12px; border-radius:10px; font-size:12px;
+      white-space:pre-line; margin:12px 0; font-family:monospace; line-height:1.5;
+    }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:11px 16px; border-radius:10px; font-weight:800; font-size:13.5px; cursor:pointer; border:none; font-family:inherit; text-decoration:none; margin-bottom:8px; }
+    .btn-gold { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1a1204; }
+    .btn-dark { background:#145c44; color:#fff; }
+    .presets { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+    .preset-btn { background:#fef3c7; border:1px solid #fcd34d; color:#92400e; font-size:11.5px; font-weight:700; padding:5px 9px; border-radius:999px; cursor:pointer; font-family:inherit; }
+
+    @media (max-width:960px) { .layout { grid-template-columns:1fr; } .builder { position:static; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">🌿 AN THÁI HƯNG · MENU 8 NGÁCH TRÀ</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="./index.html">← Dashboard Đối Thủ</a>
+        <a href="./gia-cong-oem.html">🏭 Landing Page OEM</a>
+        <a href="./danh-gia-chien-luoc.html">📋 Đánh Giá Chiến Lược</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Danh Mục <span>8 Nhóm Trà Sức Khỏe (40+ Vị)</span> &amp; Công Cụ Mix Công Thức Riêng</h1>
+    <p>Số hóa trực tiếp từ Bảng danh mục sản xuất của Nhà máy An Thái Hưng — Khách hàng có thể chọn vị đơn hoặc bấm tích chọn nhiều thành phần để R&amp;D phối trộn công thức độc quyền!</p>
+  </section>
+
+  <main class="layout">
+    <div>
+      <div style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--primary);">💡 Chọn nhanh các công thức Mix đang bán chạy nhất thị trường:</div>
+        <div class="presets">
+          <button class="preset-btn" onclick="applyPreset(['Trà cà gai leo','Trà rau má','Trà diệp hạ châu'])">🌿 Mix Mát Gan 3 Vị</button>
+          <button class="preset-btn" onclick="applyPreset(['Trà đinh lăng','Trà tâm sen','Trà lạc tiên'])">🌙 Mix Ngủ Ngon 3 Vị</button>
+          <button class="preset-btn" onclick="applyPreset(['Trà thìa canh','Trà búp ổi','Trà mướp đắng'])">🩸 Mix Đường Huyết</button>
+          <button class="preset-btn" onclick="applyPreset(['Trà giảo cổ lam','Trà hoa hòe','Trà nấm linh chi'])">❤️ Mix Tim Mạch</button>
+          <button class="preset-btn" onclick="applyPreset(['Trà dây','Trà khôi nhung','Trà nghệ'])">🍵 Mix Dạ Dày</button>
+        </div>
+      </div>
+      <div class="groups-grid" id="groupsGrid"></div>
+    </div>
+
+    <aside class="builder">
+      <h2>🧪 Phiếu Tự Mix Công Thức R&amp;D</h2>
+      <p class="sub">Bấm chọn các vị trà ở bên trái → An Thái Hưng ra mẫu thử &amp; báo giá trong 2 giờ</p>
+
+      <div class="selected-chips" id="selectedChips"></div>
+
+      <div class="field">
+        <label>Thêm vị đặc biệt khác (nếu ngoài danh mục):</label>
+        <input type="text" id="customHerb" placeholder="VD: Cỏ ngọt, Hoa cúc chi, Đông trùng, Gạo lứt..." />
+      </div>
+      <div class="field">
+        <label>Loại túi lọc đóng gói:</label>
+        <select id="bagType">
+          <option>Túi lọc trần (giá vốn tối ưu nhất)</option>
+          <option>Túi lọc có chỉ &amp; tem (chuẩn nhà thuốc / siêu thị)</option>
+          <option>Túi lọc tam giác Pyramid (cao cấp / quà biếu / xuất khẩu)</option>
+          <option>Dạng gói Stick hòa tan (chiết xuất bột mịn)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Quy cách &amp; Sản lượng dự kiến:</label>
+        <select id="volumeTier">
+          <option>Hộp 30 túi lọc · Lô thử 1.000 – 3.000 hộp</option>
+          <option>Hộp 30 túi lọc · Lô tiêu chuẩn 5.000 – 20.000 hộp</option>
+          <option>Túi zip 50–60 túi lọc · Lô chạy Ads 5.000+ túi</option>
+          <option>Đơn lớn &gt; 50.000 sản phẩm (giao 12–15 ngày)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Dịch vụ bổ sung đi kèm:</label>
+        <select id="extraSvc">
+          <option>Trọn gói A–Z (R&amp;D + Thiết kế bao bì + Tự công bố 20–25 ngày)</option>
+          <option>Chỉ gia công đóng gói + Tự công bố (đã có thiết kế)</option>
+          <option>Chỉ gửi mẫu thử công thức trước</option>
+        </select>
+      </div>
+
+      <div class="preview-box" id="briefPreview"></div>
+      <button class="btn btn-gold" onclick="copyBrief()">📋 Copy Phiếu Công Thức Này</button>
+      <a class="btn btn-dark" href="https://zalo.me/0888757919" target="_blank" onclick="copyBrief()">💬 Gửi Ngay Qua Zalo 0888.757.919 ↗</a>
+    </aside>
+  </main>
+
+  <script>
+    const GROUPS = [
+      { title: "1. Nội tiết – Đái tháo đường", items: ["Trà thìa canh","Trà búp ổi","Trà mướp đắng","Trà vối"] },
+      { title: "2. Tim mạch – Huyết áp", items: ["Trà giảo cổ lam","Trà nhàu","Trà sương sáo","Trà tang ký sinh","Trà nấm linh chi","Trà hoa hòe","Trà Sơn Tra"] },
+      { title: "3. Mất ngủ – Tuần hoàn não", items: ["Trà đinh lăng","Trà tâm sen","Trà lạc tiên","Trà bình vôi","Trà thảo quyết minh"] },
+      { title: "4. Xương khớp", items: ["Trà tía tô","Trà tầm bóp","Trà đu đủ","Trà dây đau xương","Trà thiên niên kiện","Trà dong riềng"] },
+      { title: "5. Bệnh về gan", items: ["Trà cà gai leo","Trà diệp hạ châu","Trà xạ đen","Trà rau má","Trà kim ngân","Trà nhân trần"] },
+      { title: "6. Dạ dày / Hệ tiêu hóa", items: ["Trà trắc bách diệp","Trà dây","Trà khôi nhung","Trà nghệ","Trà hương thảo"] },
+      { title: "7. Hệ hô hấp", items: ["Trà bạc hà","Trà dòi tím","Trà húng chanh"] },
+      { title: "8. Khác (Sinh lý, U nang, Cân nặng)", items: ["Trà dâm dương hoắc","Trà ba kích","Trà ngọc cẩu","Trà chùm ngây","Trà trinh nữ hoàng cung","Trà râu mèo","Trà kim tiền thảo"] }
+    ];
+
+    const selected = new Set(["Trà cà gai leo", "Trà rau má"]);
+
+    function renderGroups() {
+      document.getElementById('groupsGrid').innerHTML = GROUPS.map(g => `
+        <div class="group-card">
+          <div class="group-head"><span>${g.title}</span><span class="cnt">${g.items.length} vị</span></div>
+          <div class="herb-list">
+            ${g.items.map(item => `
+              <button class="herb-btn ${selected.has(item)?'selected':''}" onclick="toggleHerb('${item}')">
+                <span>${item}</span><span class="chk">${selected.has(item)?'✓ Đã chọn':'+ Chọn'}</span>
+              </button>`).join('')}
+          </div>
+        </div>`).join('');
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const chips = document.getElementById('selectedChips');
+      if (!selected.size) {
+        chips.innerHTML = `<span style="font-size:12px;color:#94a3b8;">Chưa chọn vị nào — hãy bấm vào các vị trà bên trái...</span>`;
+      } else {
+        chips.innerHTML = [...selected].map(x => `<span class="chip">${x} <button onclick="toggleHerb('${x}')">×</button></span>`).join('');
+      }
+      const custom = document.getElementById('customHerb').value.trim();
+      const bag = document.getElementById('bagType').value;
+      const vol = document.getElementById('volumeTier').value;
+      const svc = document.getElementById('extraSvc').value;
+      const herbs = [...selected];
+      if (custom) herbs.push(custom);
+      document.getElementById('briefPreview').textContent =
+`PHIẾU YÊU CẦU R&D CÔNG THỨC — AN THÁI HƯNG
+• Thành phần (${herbs.length} vị): ${herbs.length ? herbs.join(' + ') : '(Chưa chọn)'}
+• Kiểu đóng gói: ${bag}
+• Sản lượng: ${vol}
+• Dịch vụ: ${svc}
+• Hotline nhà máy: 0888.757.919`;
+    }
+
+    window.toggleHerb = item => {
+      if (selected.has(item)) selected.delete(item); else selected.add(item);
+      renderGroups();
+    };
+    window.applyPreset = arr => {
+      selected.clear();
+      arr.forEach(x => selected.add(x));
+      renderGroups();
+    };
+    window.copyBrief = () => {
+      const txt = document.getElementById('briefPreview').textContent;
+      navigator.clipboard?.writeText(txt).then(() => alert('✅ Đã copy Phiếu Công Thức! Bạn chỉ cần dán vào Zalo 0888.757.919 để nhận mẫu thử & báo giá.'));
+    };
+
+    ['customHerb','bagType','volumeTier','extraSvc'].forEach(id => {
+      document.getElementById(id).addEventListener(id==='customHerb'?'input':'change', renderBuilder);
+    });
+    renderGroups();
+  </script>
+</body>
+</html>

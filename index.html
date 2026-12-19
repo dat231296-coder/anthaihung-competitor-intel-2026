@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#093527" />
+  <title>An Thái Hưng · Tình Báo Đối Thủ FB Toàn VN, Video/Ảnh, Content 30d &amp; Landing Page (19/12/2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #eef5f0;
+      --primary: #0d4a36;
+      --primary-2: #166c4f;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --text: #111827;
+      --muted: #5b6770;
+      --border: #dde6e0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(13, 74, 54, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #093527 0%, #0f513b 100%);
+      color: #fff;
+      border-bottom: 2px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #093527;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+    }
+    .brand h1 { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .brand p { font-size: 11.5px; color: #b7e4d1; white-space: nowrap; }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.09); color: #e2f5ec; border: 1px solid rgba(255,255,255,0.15);
+      padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s; font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .nav-btn.active { background: #fff; color: var(--primary); border-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .excel-btn {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #1a1204;
+      text-decoration: none; padding: 8px 14px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; transition: transform 0.15s;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.35);
+    }
+    .excel-btn:hover { transform: translateY(-1px); }
+
+    /* Mobile Bottom Nav */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(13, 74, 54, 0.10);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(6, 1fr); gap: 2px;
+    }
+    .mb-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      background: transparent; border: none; border-radius: 10px; padding: 5px 2px;
+      font-family: inherit; font-size: 10px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .mb-btn .mb-ico { font-size: 16px; line-height: 1.1; }
+    .mb-btn.active { background: var(--surface-2); color: var(--primary); font-weight: 700; }
+
+    /* Container & Tabs */
+    .container { max-width: 1440px; margin: 0 auto; padding: 20px 20px 70px; }
+    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .notice {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      padding: 11px 15px; border-radius: 11px; font-size: 12.5px; margin-bottom: 16px;
+      display: flex; align-items: flex-start; gap: 9px;
+    }
+
+    /* LP Quick Launch Strip */
+    .lp-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .lp-launch-card {
+      background: linear-gradient(135deg, #0d4a36 0%, #156248 100%);
+      color: #fff; border-radius: var(--radius); padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-decoration: none; box-shadow: var(--shadow); transition: transform 0.16s, box-shadow 0.16s;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .lp-launch-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13, 74, 54, 0.22); }
+    .lp-launch-card.gold { background: linear-gradient(135deg, #78350f 0%, #b45309 100%); }
+    .lp-launch-card.slate { background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .lp-launch-card h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 3px; }
+    .lp-launch-card p { font-size: 11.5px; opacity: 0.88; }
+    .lp-launch-arrow {
+      background: rgba(255,255,255,0.16); width: 34px; height: 34px; flex-shrink: 0;
+      border-radius: 999px; display: grid; place-items: center; font-size: 15px; font-weight: 700;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 13px; margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px 16px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .kpi-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--primary);
+    }
+    .kpi-card.amber::before { background: var(--accent); }
+    .kpi-card.danger::before { background: var(--danger); }
+    .kpi-card.info::before { background: var(--info); }
+    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 4px 0 3px; line-height: 1.15; }
+    .kpi-card.danger .kpi-val { color: var(--danger); }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Cards & Charts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .card-title { font-size: 15.5px; font-weight: 800; color: var(--primary); }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .chart-box { position: relative; height: 300px; width: 100%; }
+    .chart-box.sm { height: 240px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      background: var(--surface-2); color: var(--primary); font-weight: 700; text-align: left;
+      padding: 10px 10px; border-bottom: 2px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 10px 10px; border-bottom: 1px solid #edf2ef; vertical-align: top; }
+    tr:hover td { background: #f8fbf9; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-b2b { background: #dcfce7; color: #14532d; }
+    .badge-b2b2 { background: #dbeafe; color: #1e3a8a; }
+    .badge-b2c { background: #fef3c7; color: #92400e; }
+    .badge-vid { background: #0d4a36; color: #fde68a; }
+    .badge-hot { background: #fee2e2; color: #b91c1c; }
+    .badge-muted { background: #f3f4f6; color: #4b5563; }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 9px 13px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 13px; font-family: inherit; outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13, 74, 54, 0.12); }
+    .filter-select {
+      padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 12.5px; font-family: inherit; background: #fff; color: var(--text); cursor: pointer;
+    }
+    .pills-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: #f8faf9; color: var(--muted); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; font-family: inherit;
+    }
+    .pill:hover { border-color: var(--primary); color: var(--primary); }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Creative Gallery */
+    .ads-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .ad-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .ad-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(13, 74, 54, 0.11); }
+    .ad-media {
+      position: relative; background: #0f172a; aspect-ratio: 16 / 10; overflow: hidden; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ad-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s; }
+    .ad-card:hover .ad-media img { transform: scale(1.03); }
+    .play-overlay {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: rgba(0,0,0,0.22); pointer-events: none;
+    }
+    .play-circle {
+      width: 48px; height: 48px; border-radius: 999px; background: rgba(245, 158, 11, 0.94);
+      color: #093527; display: grid; place-items: center; font-size: 20px; font-weight: 900;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35); padding-left: 3px;
+    }
+    .media-badges {
+      position: absolute; top: 8px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
+    }
+    .ad-body-box { padding: 13px 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .ad-page { font-size: 13.5px; font-weight: 800; color: var(--primary); line-height: 1.3; }
+    .ad-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .ad-text {
+      font-size: 12.5px; color: #374151; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ad-footer {
+      margin-top: auto; padding-top: 9px; border-top: 1px solid #edf2ef;
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: #f8faf9; color: var(--text);
+      text-decoration: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-sm:hover { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+    .btn-sm.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm.primary:hover { background: var(--primary-2); }
+    .btn-sm.amber { background: var(--accent-soft); color: #92400e; border-color: #fcd34d; }
+
+    /* LP Spy Grid */
+    .lp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .lp-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .lp-shot { position: relative; aspect-ratio: 16 / 10; background: #111827; overflow: hidden; cursor: pointer; }
+    .lp-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .lp-info { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .lp-info h4 { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .price-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .price-tag { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; }
+
+    /* Content & Video Scripts Grid */
+    .scripts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+    .script-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+    }
+    .script-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .day-chip { background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .script-title { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .script-hook {
+      background: #fffbeb; border-left: 3.5px solid var(--accent); padding: 9px 11px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #78350f;
+    }
+    .script-body {
+      font-size: 12.5px; color: #374151; white-space: pre-line; background: #f8faf9;
+      padding: 11px 12px; border-radius: 10px; border: 1px solid #e5ece8; max-height: 260px; overflow-y: auto;
+    }
+    .script-meta { font-size: 11.5px; color: var(--muted); }
+    .compliance-box {
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px;
+    }
+    .compliance-box h3 { font-size: 14.5px; color: #991b1b; margin-bottom: 8px; }
+    .compliance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+    .comp-item { background: #fff; border: 1px solid #fee2e2; border-radius: 10px; padding: 10px 12px; font-size: 12px; }
+
+    /* Modal Lightbox */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: rgba(9, 25, 19, 0.78); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; max-width: 1080px; width: 100%; max-height: 92vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .modal-topbar {
+      background: var(--primary); color: #fff; padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.16); color: #fff; border: none; padding: 6px 12px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .modal-body-grid {
+      display: grid; grid-template-columns: 1.15fr 1fr; overflow-y: auto; flex: 1;
+    }
+    .modal-media {
+      background: #0b1310; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 14px; min-height: 360px; gap: 10px;
+    }
+    .modal-media video, .modal-media img.main-view {
+      max-width: 100%; max-height: 62vh; border-radius: 10px; background: #000;
+    }
+    .modal-gallery-strip { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .modal-gallery-strip img {
+      width: 62px; height: 62px; object-fit: cover; border-radius: 7px; cursor: pointer;
+      border: 2px solid transparent; opacity: 0.75;
+    }
+    .modal-gallery-strip img.active, .modal-gallery-strip img:hover { border-color: #f59e0b; opacity: 1; }
+    .modal-info { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .modal-fulltext {
+      white-space: pre-line; font-size: 13px; color: #1f2937; background: #f8faf9;
+      border: 1px solid var(--border); padding: 12px; border-radius: 10px; line-height: 1.6;
+    }
+
+    .load-more-wrap { text-align: center; margin-top: 20px; }
+    .load-more-btn {
+      background: var(--primary); color: #fff; border: none; padding: 11px 26px;
+      border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #093527; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.22s;
+      z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .modal-body-grid { grid-template-columns: 1fr; }
+      .nav-tabs { display: none; }
+      .mobile-bottom-nav { display: grid; }
+      .container { padding: 14px 12px 90px; }
+      .scripts-grid, .lp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+          <h1>AN THÁI HƯNG · Competitor Intel 2026</h1>
+          <p>Quét toàn VN · 266 Đối thủ · 654 Ads · 93 Video · 18 Landing Page</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-tab="overview">📊 Biểu Đồ</button>
+        <button class="nav-btn" data-tab="creatives">🎬 Thư Viện (<span id="navAdsCount">654</span>)</button>
+        <button class="nav-btn" data-tab="pages">🏆 <span id="navPagesCount">266</span> Đối Thủ</button>
+        <button class="nav-btn" data-tab="landingpages">🌐 Landing Page (18+3)</button>
+        <button class="nav-btn" data-tab="content30">📝 Content (30d)</button>
+        <button class="nav-btn" data-tab="video30">🎥 KB Video (30d)</button>
+      </nav>
+      <div class="topbar-actions">
+        <a class="excel-btn" href="./An_Thai_Hung_Doi_Thu_FB_Toan_VN_2026-12-19.xlsx" download>📥 Tải Excel 5 Sheet</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <span>⚠️</span>
+      <div>
+        <strong>Lưu ý minh bạch dữ liệu (19/12/2026):</strong> Dữ liệu quét trực tiếp từ <strong>Meta Ads Library toàn Việt Nam</strong> (27 từ khóa B2B &amp; B2C, loại sạch rác ngoài ngành). Thư viện quảng cáo không công khai chi tiêu hay doanh thu; chỉ số <strong>số ngày chạy lâu + số biến thể + số fanpage vệ tinh trùng SĐT</strong> là tín hiệu gián tiếp cho thấy quảng cáo đang mang lại hiệu quả. Toàn bộ ảnh &amp; video đã được tải sẵn về máy chủ này để xem ổn định không lo hết hạn link Facebook.
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-pane active">
+      <div class="lp-strip">
+        <a class="lp-launch-card" href="./gia-cong-oem.html" target="_blank">
+          <div>
+            <h4>🏭 Landing Page 1: Gia Công OEM/ODM An Thái Hưng</h4>
+            <p>Show 35.000 m², 150 máy, 251 ha, PGS.TS, Case Vinasoy &amp; form báo giá</p>
+          </div>
+          <div class="lp-launch-arrow">→</div>
+        </a>
+        <a class="lp-launch-card gold" href="./bang-cong-thuc-tra.html" target="_blank">
+          <div>
+            <h4>🌿 Landing Page 2: 8 Nhóm Trà File 2 &amp; Mix Công Thức</h4>
+            <p>Số hóa ~40 vị trà thảo mộc + công cụ chọn vị mix gửi Zalo 1 click</p>
+          </div>
+          <div class="lp-launch-arrow">→</div>
+        </a>
+        <a class="lp-launch-card slate" href="./danh-gia-chien-luoc.html" target="_blank">
+          <div>
+            <h4>📋 Báo Cáo Chiến Lược Ban Lãnh Đạo (In PDF)</h4>
+            <p>Phân tích 0 Ads ATH vs 5 ma trận đối thủ B2B &amp; 3 quyết định cần duyệt</p>
+          </div>
+          <div class="lp-launch-arrow">→</div>
+        </a>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📊 Phân Bổ Quảng Cáo Theo 2 Mảng B2B &amp; 8 Ngách Sức Khỏe (File 2)</div>
+              <div class="card-sub">So sánh số lượng quảng cáo và số fanpage đang chạy ở từng phân khúc</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartNiche"></canvas></div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🕸️ Top Hệ Sinh Thái / Ma Trận Đối Thủ Nhiều Fanpage &amp; Ads Nhất</div>
+              <div class="card-sub">Phát hiện qua đối chiếu chéo số điện thoại/Zalo &amp; tên thương hiệu</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartClusters"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎬 Định Dạng Quảng Cáo (Format)</div>
+              <div class="card-sub">B2C dùng Video áp đảo (~85%), nhưng B2B OEM chủ yếu dùng Ảnh tĩnh (khe hở cho ATH!)</div>
+            </div>
+          </div>
+          <div class="chart-box sm"><canvas id="chartFormat"></canvas></div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎯 Kênh Chốt Đơn (Tin Nhắn vs Landing Page)</div>
+              <div class="card-sub">Gửi tin nhắn chiếm đa số, nhưng các bên chạy Web bán giá cao gấp 2–4 lần</div>
+            </div>
+          </div>
+          <div class="chart-box sm"><canvas id="chartGoal"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🕵️‍♂️ Phát Hiện Quan Trọng: 17 Hệ Sinh Thái / Ma Trận Fanpage Trùng SĐT Trên Facebook</div>
+            <div class="card-sub">Bấm vào tên hệ thống để lọc thẳng toàn bộ quảng cáo của hệ thống đó trong Thư viện</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Hệ thống / Ma trận</th>
+                <th>Phân khúc</th>
+                <th>Số Fanpage</th>
+                <th>Tổng Ads (Biến thể)</th>
+                <th>Lâu nhất</th>
+                <th>SĐT / Website nhận diện</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="clusterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🌿 Ma Trận 10 Ngách Thị Trường Đối Chiếu Danh Mục An Thái Hưng (File 1 &amp; File 2)</div>
+            <div class="card-sub">Tổng hợp tỷ lệ Video, Tin nhắn, ngày chạy dài nhất và sản phẩm tương ứng của An Thái Hưng</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phân khúc / Ngách</th>
+                <th>Số Ads</th>
+                <th>Số Page</th>
+                <th>% Video</th>
+                <th>% Inbox</th>
+                <th>Lâu nhất</th>
+                <th>Top Đối Thủ</th>
+                <th>Năng lực / Danh mục An Thái Hưng</th>
+              </tr>
+            </thead>
+            <tbody id="catTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CREATIVES (VIDEO & IMAGES) ==================== -->
+    <section id="tab-creatives" class="tab-pane">
+      <div class="filter-panel">
+        <div class="filter-row">
+          <input type="text" id="adSearch" class="search-input" placeholder="🔍 Tìm tên page, nội dung, SĐT (vd: Mộc Tâm, Thiên Phúc, 0921, cà gai leo, 1000 hộp...)" />
+          <select id="adTier" class="filter-select">
+            <option value="all">Tất cả phân khúc (B2B + B2C)</option>
+            <option value="b2b_oem_tra">🏭 Tầng 1: B2B OEM Trà Thảo Mộc</option>
+            <option value="b2b_cafe_bot">☕ Tầng 2: B2B Cafe / Bột / TPCN</option>
+            <option value="b2c_tra">🌿 Tầng 3: B2C Trà Thảo Mộc</option>
+          </select>
+          <select id="adMediaFilter" class="filter-select">
+            <option value="all">Tất cả định dạng</option>
+            <option value="has_mp4">▶ Đã tải Video MP4 (93 video)</option>
+            <option value="VIDEO">🎬 Tất cả Video Ads</option>
+            <option value="IMAGE">🖼️ Chỉ Ads Ảnh / Nhiều ảnh</option>
+          </select>
+          <select id="adClusterFilter" class="filter-select">
+            <option value="all">Tất cả hệ thống / cụm</option>
+          </select>
+          <select id="adSort" class="filter-select">
+            <option value="score">Sắp xếp: Điểm thắng (Ngày + 2×VT)</option>
+            <option value="b2b_first">Ưu tiên B2B OEM lên đầu</option>
+            <option value="days">Chạy lâu nhất</option>
+            <option value="variants">Nhiều biến thể nhất</option>
+            <option value="newest">Mới chạy gần đây</option>
+          </select>
+        </div>
+        <div class="pills-bar" id="catPills"></div>
+        <div style="margin-top:10px;font-size:12px;color:var(--muted);" id="adsResultCount"></div>
+      </div>
+
+      <div class="ads-grid" id="adsGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button class="load-more-btn" id="loadMoreBtn">Xem thêm 36 quảng cáo</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPETITOR PAGES ==================== -->
+    <section id="tab-pages" class="tab-pane">
+      <div class="filter-panel">
+        <div class="filter-row" style="margin-bottom:0;">
+          <input type="text" id="pageSearch" class="search-input" placeholder="🔍 Tìm tên đối thủ, Page ID, SĐT, website..." />
+          <select id="pageTier" class="filter-select">
+            <option value="all">Tất cả 266 đối thủ</option>
+            <option value="b2b_oem_tra">🏭 Tầng 1: B2B OEM Trà (32 page)</option>
+            <option value="b2b_cafe_bot">☕ Tầng 2: B2B Cafe/Bột (14 page)</option>
+            <option value="b2c_tra">🌿 Tầng 3: B2C Trà Thảo Mộc (220 page)</option>
+          </select>
+          <select id="pageCluster" class="filter-select">
+            <option value="all">Tất cả hệ thống / cụm</option>
+          </select>
+          <select id="pageSort" class="filter-select">
+            <option value="rank">Xếp hạng tổng hợp</option>
+            <option value="ads">Nhiều Ads nhất</option>
+            <option value="days">Sống lâu nhất</option>
+            <option value="new7">Đang đẩy mạnh (mới 7 ngày)</option>
+          </select>
+        </div>
+        <div style="margin-top:9px;font-size:12px;color:var(--muted);" id="pagesResultCount"></div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Fanpage &amp; Page ID</th>
+                <th>Phân khúc / Hệ thống</th>
+                <th>Ngách chính</th>
+                <th>Ads / VT</th>
+                <th>Lâu nhất</th>
+                <th>SĐT / Website</th>
+                <th>Hook tiêu biểu</th>
+                <th>Xem nhanh</th>
+              </tr>
+            </thead>
+            <tbody id="pagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LANDING PAGES SPY + ATH LP ==================== -->
+    <section id="tab-landingpages" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🚀 Bộ 3 Trang Landing Page &amp; Báo Cáo Dựng Sẵn Cho An Thái Hưng (Sẵn Sàng Chạy Ads / Gửi Đối Tác)</div>
+            <div class="card-sub">Thiết kế tối ưu cả máy tính &amp; điện thoại, bám sát 100% thông số thật từ Hồ sơ năng lực 26 trang &amp; File 2</div>
+          </div>
+        </div>
+        <div class="lp-strip" style="margin-bottom:0;">
+          <a class="lp-launch-card" href="./gia-cong-oem.html" target="_blank">
+            <div>
+              <h4>🏭 gia-cong-oem.html</h4>
+              <p>Landing Page chốt lead B2B Gia công trọn gói OEM/ODM · 35.000 m² · 150 máy · Lead time 10–15 ngày</p>
+            </div>
+            <div class="lp-launch-arrow">↗</div>
+          </a>
+          <a class="lp-launch-card gold" href="./bang-cong-thuc-tra.html" target="_blank">
+            <div>
+              <h4>🌿 bang-cong-thuc-tra.html</h4>
+              <p>Catalog 8 nhóm bệnh File 2 (~40 vị trà) + Công cụ tự tích chọn vị Mix công thức gửi Zalo</p>
+            </div>
+            <div class="lp-launch-arrow">↗</div>
+          </a>
+          <a class="lp-launch-card slate" href="./danh-gia-chien-luoc.html" target="_blank">
+            <div>
+              <h4>📋 danh-gia-chien-luoc.html</h4>
+              <p>Báo cáo tóm tắt cho Ban Lãnh Đạo · Đối chiếu ATH vs 5 ma trận đối thủ B2B · In PDF 1 click</p>
+            </div>
+            <div class="lp-launch-arrow">↗</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🌐 Soi 18 Landing Page Thực Tế Của Đối Thủ Đang Chạy Ads Trên Facebook</div>
+            <div class="card-sub">Đã tự động truy cập, chụp ảnh màn hình desktop, bóc giá bán/combo, form chốt đơn &amp; nút CTA (bấm ảnh để phóng to)</div>
+          </div>
+        </div>
+        <div class="lp-grid" id="lpSpyGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CONTENT 30 DAYS ==================== -->
+    <section id="tab-content30" class="tab-pane">
+      <div class="compliance-box" id="complianceBox"></div>
+      <div class="filter-panel">
+        <div class="filter-row">
+          <input type="text" id="contentSearch" class="search-input" placeholder="🔍 Tìm bài viết theo chủ đề (nhà thuốc, spa, KOC, 251 ha, bột rau, pháp lý...)" />
+          <select id="contentWeek" class="filter-select">
+            <option value="all">Tất cả 4 tuần (30 bài)</option>
+            <option value="1">Tuần 1 (Ngày 1–7)</option>
+            <option value="2">Tuần 2 (Ngày 8–14)</option>
+            <option value="3">Tuần 3 (Ngày 15–21)</option>
+            <option value="4">Tuần 4 (Ngày 22–30)</option>
+          </select>
+        </div>
+        <div class="pills-bar" id="contentPillarPills"></div>
+      </div>
+      <div class="scripts-grid" id="contentGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 6: VIDEO SCRIPTS 30 DAYS ==================== -->
+    <section id="tab-video30" class="tab-pane">
+      <div class="notice" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46;">
+        <span>🎥</span>
+        <div>
+          <strong>Chiến lược "Đánh Vào Khoảng Trống" Video B2B:</strong> Qua quét 32 fanpage B2B đối thủ (Mộc Tâm, AM Global, Thiên Phúc, Tuệ Minh...), trên <strong>80% chỉ chạy ảnh tĩnh hoặc ảnh ghép text</strong>. Bộ 30 kịch bản ngắn 40–60 giây dưới đây tập trung quay <strong>nhà máy thật 35.000 m² · 150 máy đóng gói · vùng trồng 251 ha · PGS.TS cố vấn R&amp;D</strong> để tách biệt hoàn toàn với xưởng giá rẻ!
+        </div>
+      </div>
+      <div class="filter-panel">
+        <div class="filter-row">
+          <input type="text" id="vidSearch" class="search-input" placeholder="🔍 Tìm kịch bản video (túi lọc, 150 máy, nhà thuốc, KOC, cà gai leo, đinh lăng...)" />
+          <select id="vidWeek" class="filter-select">
+            <option value="all">Tất cả 4 tuần (30 kịch bản)</option>
+            <option value="1">Tuần 1 (Ngày 1–7)</option>
+            <option value="2">Tuần 2 (Ngày 8–14)</option>
+            <option value="3">Tuần 3 (Ngày 15–21)</option>
+            <option value="4">Tuần 4 (Ngày 22–30)</option>
+          </select>
+        </div>
+        <div class="pills-bar" id="vidCatPills"></div>
+      </div>
+      <div class="scripts-grid" id="vidGrid"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Điều hướng điện thoại">
+    <button class="mb-btn active" data-tab="overview"><span class="mb-ico">📊</span><span>Biểu đồ</span></button>
+    <button class="mb-btn" data-tab="creatives"><span class="mb-ico">🎬</span><span>Thư viện</span></button>
+    <button class="mb-btn" data-tab="pages"><span class="mb-ico">🏆</span><span>Đối thủ</span></button>
+    <button class="mb-btn" data-tab="landingpages"><span class="mb-ico">🌐</span><span>LP</span></button>
+    <button class="mb-btn" data-tab="content30"><span class="mb-ico">📝</span><span>Content</span></button>
+    <button class="mb-btn" data-tab="video30"><span class="mb-ico">🎥</span><span>Video</span></button>
+  </nav>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="adModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-topbar">
+        <div style="font-weight:800;font-size:14px;" id="modalTopTitle">Chi tiết Quảng Cáo</div>
+        <button class="modal-close" id="modalClose">✕ Đóng</button>
+      </div>
+      <div class="modal-body-grid">
+        <div class="modal-media" id="modalMedia"></div>
+        <div class="modal-info" id="modalInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Đã sao chép!</div>
+
+  <script src="./data/ads_data.js"></script>
+  <script src="./data/content_data.js"></script>
+  <script src="./data/video_scripts_30d.js"></script>
+  <script>
+    const D = window.ATH_DATA;
+    const C = window.ATH_CONTENT;
+    const V = window.ATH_VIDEO_30D;
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const showToast = msg => {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    };
+    const copyText = txt => {
+      navigator.clipboard.writeText(txt).then(() => showToast('✅ Đã copy vào bộ nhớ tạm!')).catch(() => showToast('Không thể copy tự động'));
+    };
+
+    // Tab switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-btn, .mb-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn, .mb-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    document.getElementById('navAdsCount').textContent = D.summary.total_ads;
+    document.getElementById('navPagesCount').textContent = D.summary.total_pages;
+
+    // 1. Render Overview KPIs
+    const S = D.summary;
+    const vidPct = Math.round(S.video_ads * 100 / S.total_ads);
+    const messPct = Math.round(S.mess_ads * 100 / S.total_ads);
+    const kpis = [
+      { label: 'Tổng Quảng Cáo Sạch (VN)', val: S.total_ads.toLocaleString('vi-VN'), sub: `Trên ${S.total_pages} fanpage đối thủ toàn quốc`, cls: '' },
+      { label: 'Đối Thủ B2B OEM Trực Tiếp', val: `${S.b2b_oem_tra_pages} + ${S.b2b_cafe_bot_pages}`, sub: `32 page OEM Trà (${S.b2b_oem_tra_ads} ads) · 14 Cafe/Bột (${S.b2b_cafe_bot_ads} ads)`, cls: 'info' },
+      { label: 'Media Đã Tải Về Sẵn', val: `${S.downloaded_unique_videos} Video · ${S.downloaded_imgs} Ảnh`, sub: 'Phát trực tiếp không phụ thuộc link FB hết hạn', cls: 'amber' },
+      { label: 'An Thái Hưng Trên FB Ads', val: '0 Ads', sub: 'Bỏ trống mặt trận FB trong khi Mộc Tâm chạy 10+ page!', cls: 'danger' },
+      { label: 'Landing Page Đã Soi', val: `${S.spied_lps} LP Đối Thủ`, sub: '+ 3 Landing Page dựng sẵn riêng cho An Thái Hưng', cls: '' },
+      { label: 'Xu Hướng Định Dạng & Chốt', val: `${vidPct}% Video · ${messPct}% Inbox`, sub: `${S.web_ads} ads chạy về Web bán giá cao gấp 2–4 lần`, cls: 'amber' },
+    ];
+    document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+      <div class="kpi-card ${k.cls}">
+        <div class="kpi-label">${esc(k.label)}</div>
+        <div class="kpi-val">${esc(k.val)}</div>
+        <div class="kpi-sub">${esc(k.sub)}</div>
+      </div>`).join('');
+
+    // Charts
+    new Chart(document.getElementById('chartNiche'), {
+      type: 'bar',
+      data: {
+        labels: D.categories.map(c => c.short),
+        datasets: [
+          { label: 'Số Quảng Cáo', data: D.categories.map(c => c.total_ads), backgroundColor: '#0d4a36', borderRadius: 6 },
+          { label: 'Số Fanpage', data: D.categories.map(c => c.unique_pages), backgroundColor: '#f59e0b', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { position: 'top' } }, scales: { x: { beginAtZero: true } } }
+    });
+
+    const topClusters = D.clusters.slice(0, 10);
+    new Chart(document.getElementById('chartClusters'), {
+      type: 'bar',
+      data: {
+        labels: topClusters.map(c => c.name.replace('Hệ thống ', '')),
+        datasets: [
+          { label: 'Số Quảng Cáo', data: topClusters.map(c => c.ads), backgroundColor: '#166c4f', borderRadius: 6 },
+          { label: 'Số Fanpage vệ tinh', data: topClusters.map(c => c.pages), backgroundColor: '#d97706', borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { position: 'top' } }, scales: { x: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('chartFormat'), {
+      type: 'doughnut',
+      data: {
+        labels: [`Video (${S.video_ads})`, `Nhiều ảnh / Carousel (${S.multi_img_ads})`, `Ảnh đơn (${S.img_ads})`],
+        datasets: [{ data: [S.video_ads, S.multi_img_ads, S.img_ads], backgroundColor: ['#0d4a36', '#f59e0b', '#3b82f6'], borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+    });
+
+    new Chart(document.getElementById('chartGoal'), {
+      type: 'doughnut',
+      data: {
+        labels: [`Tin nhắn Inbox (${S.mess_ads})`, `Website / Landing Page (${S.web_ads})`],
+        datasets: [{ data: [S.mess_ads, S.web_ads], backgroundColor: ['#166c4f', '#d97706'], borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+    });
+
+    // Cluster Table
+    document.getElementById('clusterTableBody').innerHTML = D.clusters.map((c, i) => `
+      <tr>
+        <td><strong>${i+1}</strong></td>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td><span class="badge ${c.tiers.includes('B2B') ? 'badge-b2b' : 'badge-b2c'}">${esc(c.tiers)}</span></td>
+        <td><strong>${c.pages}</strong> page</td>
+        <td><strong>${c.ads}</strong> ads (${c.variants} biến thể)</td>
+        <td><strong>${c.max_days}</strong> ngày</td>
+        <td style="font-size:11.5px;">${c.phones ? '📞 ' + esc(c.phones) : ''}${c.webs ? '<br>🌐 ' + esc(c.webs) : ''}</td>
+        <td><button class="btn-sm primary" onclick="jumpToCluster('${esc(c.name)}')">Xem Ads →</button></td>
+      </tr>`).join('');
+
+    // Categories Table
+    document.getElementById('catTableBody').innerHTML = D.categories.map(c => `
+      <tr>
+        <td><strong>${esc(c.label)}</strong></td>
+        <td><strong>${c.total_ads}</strong></td>
+        <td>${c.unique_pages}</td>
+        <td>${c.video_pct}%</td>
+        <td>${c.mess_pct}%</td>
+        <td><strong>${c.max_days}d</strong></td>
+        <td style="font-size:11.5px;">${esc(c.top_page)}</td>
+        <td style="font-size:11.5px;color:#0d4a36;">${esc(c.ath_skus)}</td>
+      </tr>`).join('');
+
+    // Populate cluster dropdowns
+    const clusterOpts = D.clusters.map(c => `<option value="${esc(c.name)}">${esc(c.name)} (${c.pages}p · ${c.ads} ads)</option>`).join('');
+    document.getElementById('adClusterFilter').innerHTML += clusterOpts;
+    document.getElementById('pageCluster').innerHTML += clusterOpts;
+
+    // 2. Creatives Gallery
+    let activeCat = 'all';
+    let shownCount = 36;
+    const catPillsHtml = `<button class="pill active" data-cat="all">Tất cả (${D.ads.length})</button>` +
+      D.categories.map(c => `<button class="pill" data-cat="${c.slug}">${esc(c.short)} (${c.total_ads})</button>`).join('');
+    document.getElementById('catPills').innerHTML = catPillsHtml;
+    document.querySelectorAll('#catPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        shownCount = 36;
+        document.querySelectorAll('#catPills .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === activeCat));
+        renderAds();
+      });
+    });
+
+    function getFilteredAds() {
+      const q = document.getElementById('adSearch').value.trim().toLowerCase();
+      const tier = document.getElementById('adTier').value;
+      const mf = document.getElementById('adMediaFilter').value;
+      const cl = document.getElementById('adClusterFilter').value;
+      const sort = document.getElementById('adSort').value;
+
+      let list = D.ads.filter(a => {
+        if (activeCat !== 'all' && a.cat !== activeCat) return false;
+        if (tier !== 'all' && a.tier !== tier) return false;
+        if (cl !== 'all' && a.cluster !== cl) return false;
+        if (mf === 'has_mp4' && !a.video) return false;
+        if (mf === 'VIDEO' && a.format !== 'VIDEO' && !a.video) return false;
+        if (mf === 'IMAGE' && (a.format === 'VIDEO' || a.video)) return false;
+        if (q) {
+          const hay = `${a.page_name} ${a.cluster} ${a.cat_label} ${a.title} ${a.body} ${(a.phones||[]).join(' ')} ${a.link_url}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'b2b_first') list.sort((a,b) => ((b.tier.startsWith('b2b')?10000:0)+b.score) - ((a.tier.startsWith('b2b')?10000:0)+a.score));
+      else if (sort === 'days') list.sort((a,b) => b.days - a.days);
+      else if (sort === 'variants') list.sort((a,b) => b.variants - a.variants || b.days - a.days);
+      else if (sort === 'newest') list.sort((a,b) => a.days - b.days);
+      else list.sort((a,b) => b.score - a.score);
+      return list;
+    }
+
+    function renderAds() {
+      const list = getFilteredAds();
+      document.getElementById('adsResultCount').textContent = `Hiển thị ${Math.min(shownCount, list.length)} / ${list.length} quảng cáo phù hợp (có ${list.filter(x=>x.video).length} video MP4 phát ngay)`;
+      const slice = list.slice(0, shownCount);
+      document.getElementById('adsGrid').innerHTML = slice.map(a => {
+        const tierCls = a.tier === 'b2b_oem_tra' ? 'badge-b2b' : (a.tier === 'b2b_cafe_bot' ? 'badge-b2b2' : 'badge-b2c');
+        const imgTag = a.thumb ? `<img src="./${a.thumb}" loading="lazy" alt="${esc(a.page_name)}" />` : `<div style="color:#94a3b8;font-size:12px;">Không có ảnh preview</div>`;
+        return `
+          <article class="ad-card">
+            <div class="ad-media" onclick="openAdModal('${a.id}')">
+              ${imgTag}
+              ${a.video ? `<div class="play-overlay"><div class="play-circle">▶</div></div>` : ''}
+              <div class="media-badges">
+                <span class="badge ${tierCls}">${esc(a.tier_label)}</span>
+                ${a.video ? `<span class="badge badge-vid">▶ MP4 Đã tải</span>` : `<span class="badge badge-muted">${esc(a.format)}</span>`}
+              </div>
+            </div>
+            <div class="ad-body-box">
+              <div class="ad-page">${esc(a.page_name)}</div>
+              <div class="ad-meta">
+                <span class="badge ${a.days >= 60 ? 'badge-hot' : 'badge-muted'}">⏱ ${a.days} ngày</span>
+                <span class="badge badge-muted">🔁 ${a.variants} biến thể</span>
+                <span class="badge badge-muted">${esc(a.cat_label)}</span>
+                ${a.phones && a.phones.length ? `<span class="badge badge-b2b">📞 ${esc(a.phones[0])}</span>` : ''}
+              </div>
+              <div class="ad-text">${esc(a.body || a.title || '(Quảng cáo hình ảnh / video không có chữ)')}</div>
+              <div class="ad-footer">
+                <button class="btn-sm primary" onclick="openAdModal('${a.id}')">${a.video ? '▶ Xem Video & Full Bài' : '🔍 Xem Chi Tiết'}</button>
+                <button class="btn-sm" onclick="copyAdBody('${a.id}')">📋 Copy</button>
+                <a class="btn-sm amber" href="${esc(a.library_url)}" target="_blank" rel="noopener">FB Ads ↗</a>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      const wrap = document.getElementById('loadMoreWrap');
+      if (list.length > shownCount) {
+        wrap.style.display = 'block';
+        document.getElementById('loadMoreBtn').textContent = `Xem thêm 36 quảng cáo (còn ${list.length - shownCount})`;
+      } else {
+        wrap.style.display = 'none';
+      }
+    }
+
+    ['adSearch','adTier','adMediaFilter','adClusterFilter','adSort'].forEach(id => {
+      document.getElementById(id).addEventListener(id === 'adSearch' ? 'input' : 'change', () => { shownCount = 36; renderAds(); });
+    });
+    document.getElementById('loadMoreBtn').addEventListener('click', () => { shownCount += 36; renderAds(); });
+
+    const adsById = Object.fromEntries(D.ads.map(a => [a.id, a]));
+    window.copyAdBody = id => {
+      const a = adsById[id];
+      if (a) copyText(`[${a.page_name}]\n${a.title ? a.title + '\n' : ''}${a.body}\nLink: ${a.library_url}`);
+    };
+
+    window.jumpToCluster = name => {
+      document.getElementById('adClusterFilter').value = name;
+      document.getElementById('adTier').value = 'all';
+      document.getElementById('adSearch').value = '';
+      activeCat = 'all';
+      document.querySelectorAll('#catPills .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === 'all'));
+      shownCount = 36;
+      renderAds();
+      switchTab('creatives');
+    };
+    window.jumpToPage = pageName => {
+      document.getElementById('adSearch').value = pageName;
+      document.getElementById('adClusterFilter').value = 'all';
+      document.getElementById('adTier').value = 'all';
+      activeCat = 'all';
+      document.querySelectorAll('#catPills .pill').forEach(p => p.classList.toggle('active', p.dataset.cat === 'all'));
+      shownCount = 36;
+      renderAds();
+      switchTab('creatives');
+    };
+
+    // Modal Lightbox
+    const modal = document.getElementById('adModal');
+    window.openAdModal = id => {
+      const a = adsById[id];
+      if (!a) return;
+      document.getElementById('modalTopTitle').textContent = `${a.page_name} · ${a.days} ngày · ${a.variants} biến thể`;
+      const mediaEl = document.getElementById('modalMedia');
+      if (a.video) {
+        mediaEl.innerHTML = `
+          <video controls autoplay playsinline src="./${a.video}" ${a.thumb ? `poster="./${a.thumb}"` : ''}></video>
+          <div style="font-size:11.5px;color:#cbd5e1;">Video MP4 tải trực tiếp từ Meta Ads Library · Lưu nội bộ trên GitHub</div>`;
+      } else if (a.gallery && a.gallery.length) {
+        mediaEl.innerHTML = `
+          <img class="main-view" id="modalMainImg" src="./${a.gallery[0]}" alt="" />
+          ${a.gallery.length > 1 ? `<div class="modal-gallery-strip">${a.gallery.map((g,i) => `<img src="./${g}" class="${i===0?'active':''}" onclick="switchModalImg(this,'./${g}')" />`).join('')}</div>` : ''}`;
+      } else if (a.thumb) {
+        mediaEl.innerHTML = `<img class="main-view" src="./${a.thumb}" alt="" />`;
+      } else {
+        mediaEl.innerHTML = `<div style="color:#94a3b8;">Không có ảnh/video preview</div>`;
+      }
+
+      document.getElementById('modalInfo').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="badge ${a.tier==='b2b_oem_tra'?'badge-b2b':(a.tier==='b2b_cafe_bot'?'badge-b2b2':'badge-b2c')}">${esc(a.tier_label)}</span>
+          <span class="badge badge-muted">${esc(a.cluster)}</span>
+          <span class="badge badge-muted">${esc(a.cat_label)}</span>
+          <span class="badge badge-hot">Điểm: ${a.score}</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);">
+          <div><strong>Page ID:</strong> ${esc(a.page_id)} · <strong>Bắt đầu chạy:</strong> ${esc(a.start_date || '—')} (${a.days} ngày)</div>
+          <div><strong>Format:</strong> ${esc(a.format)} · <strong>CTA:</strong> ${esc(a.cta)} (${esc(a.goal)})</div>
+          ${a.phones && a.phones.length ? `<div><strong>SĐT / Zalo trong bài:</strong> <span style="color:#0d4a36;font-weight:700;">${esc(a.phones.join(', '))}</span></div>` : ''}
+          ${a.link_url ? `<div><strong>Trang đích:</strong> <a href="${esc(a.link_url)}" target="_blank" rel="noopener">${esc(a.link_url.slice(0,70))}</a></div>` : ''}
+        </div>
+        ${a.title ? `<div style="font-weight:800;font-size:14px;color:var(--primary);">${esc(a.title)}</div>` : ''}
+        <div class="modal-fulltext">${esc(a.body || '(Không có nội dung text)')}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn-sm primary" onclick="copyAdBody('${a.id}')">📋 Copy toàn bộ Content</button>
+          <a class="btn-sm amber" href="${esc(a.library_url)}" target="_blank" rel="noopener">Mở trên Meta Ads Library ↗</a>
+          ${a.video ? `<a class="btn-sm" href="./${a.video}" download>⬇ Tải Video MP4</a>` : ''}
+        </div>`;
+      modal.classList.add('open');
+    };
+    window.openLpImage = (title, shot, url) => {
+      document.getElementById('modalTopTitle').textContent = 'Ảnh chụp Landing Page: ' + title;
+      document.getElementById('modalMedia').innerHTML = `<img class="main-view" src="./${shot}" alt="" />`;
+      document.getElementById('modalInfo').innerHTML = `
+        <h3 style="color:var(--primary);">${esc(title)}</h3>
+        <p style="font-size:13px;word-break:break-all;"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></p>
+        <a class="btn-sm primary" href="${esc(url)}" target="_blank" rel="noopener">Mở Landing Page gốc ↗</a>`;
+      modal.classList.add('open');
+    };
+    window.switchModalImg = (el, src) => {
+      document.getElementById('modalMainImg').src = src;
+      document.querySelectorAll('.modal-gallery-strip img').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    };
+    function closeModal() {
+      modal.classList.remove('open');
+      document.getElementById('modalMedia').innerHTML = '';
+    }
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+    // 3. Competitor Pages Table
+    function renderPages() {
+      const q = document.getElementById('pageSearch').value.trim().toLowerCase();
+      const tier = document.getElementById('pageTier').value;
+      const cl = document.getElementById('pageCluster').value;
+      const sort = document.getElementById('pageSort').value;
+
+      let list = D.pages.filter(p => {
+        if (tier !== 'all' && p.tier !== tier) return false;
+        if (cl !== 'all' && p.cluster !== cl) return false;
+        if (q) {
+          const hay = `${p.page_name} ${p.page_id} ${p.cluster} ${p.niche} ${p.phones} ${p.webs} ${p.sample_hook}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (sort === 'ads') list.sort((a,b) => b.ad_count - a.ad_count || b.max_days - a.max_days);
+      else if (sort === 'days') list.sort((a,b) => b.max_days - a.max_days);
+      else if (sort === 'new7') list.sort((a,b) => b.new_7d - a.new_7d || b.ad_count - a.ad_count);
+
+      document.getElementById('pagesResultCount').textContent = `Hiển thị ${list.length} / ${D.pages.length} fanpage đối thủ toàn Việt Nam`;
+      document.getElementById('pagesTableBody').innerHTML = list.map((p, i) => {
+        const tCls = p.tier === 'b2b_oem_tra' ? 'badge-b2b' : (p.tier === 'b2b_cafe_bot' ? 'badge-b2b2' : 'badge-b2c');
+        return `
+          <tr>
+            <td><strong>${i+1}</strong></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${p.sample_thumb ? `<img src="./${p.sample_thumb}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;flex-shrink:0;" loading="lazy" />` : ''}
+                <div>
+                  <div style="font-weight:800;color:var(--primary);">${esc(p.page_name)}</div>
+                  <div style="font-size:11px;color:var(--muted);">ID: ${esc(p.page_id)}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="badge ${tCls}">${esc(p.tier_label)}</span>
+              ${p.cluster !== 'Độc lập' ? `<div style="font-size:11px;color:#92400e;font-weight:700;margin-top:3px;">${esc(p.cluster)}</div>` : ''}
+            </td>
+            <td style="font-size:11.5px;">${esc(p.niche)}</td>
+            <td><strong>${p.ad_count}</strong> ads<br><span style="font-size:11px;color:var(--muted);">${p.total_variants} VT${p.new_7d ? ` · <b style="color:#dc2626;">+${p.new_7d} mới</b>` : ''}</span></td>
+            <td><strong>${p.max_days}d</strong></td>
+            <td style="font-size:11.5px;">${p.phones ? '📞 ' + esc(p.phones) : ''}${p.webs ? '<br>🌐 ' + esc(p.webs) : ''}</td>
+            <td style="font-size:11.5px;max-width:260px;color:#374151;">${esc(p.sample_hook.slice(0,115))}...</td>
+            <td style="white-space:nowrap;">
+              <button class="btn-sm primary" onclick="jumpToPage('${esc(p.page_name).replace(/'/g,"\\'")}')">Xem Ads</button>
+              <a class="btn-sm amber" href="${esc(p.page_lib_url)}" target="_blank" rel="noopener">FB ↗</a>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+    ['pageSearch','pageTier','pageCluster','pageSort'].forEach(id => {
+      document.getElementById(id).addEventListener(id === 'pageSearch' ? 'input' : 'change', renderPages);
+    });
+
+    // 4. Landing Page Spy Grid
+    document.getElementById('lpSpyGrid').innerHTML = D.landing_pages.map(lp => `
+      <article class="lp-card">
+        <div class="lp-shot" onclick="openLpImage('${esc(lp.page_name).replace(/'/g,"\\'")}','${lp.screenshot}','${esc(lp.url)}')">
+          <img src="./${lp.screenshot}" loading="lazy" alt="${esc(lp.page_name)}" />
+          <div class="media-badges">
+            <span class="badge ${lp.tier==='B2B'?'badge-b2b':'badge-b2c'}">${esc(lp.tier)} · ${esc(lp.niche)}</span>
+            <span class="badge badge-hot">⏱ ${lp.days} ngày</span>
+          </div>
+        </div>
+        <div class="lp-info">
+          <h4>${esc(lp.page_name)}</h4>
+          <div style="font-size:11.5px;color:var(--muted);word-break:break-all;">🌐 ${esc(lp.url)}</div>
+          <div style="font-size:12px;"><strong>Tiêu đề trang:</strong> ${esc(lp.title || lp.h1 || '—')}</div>
+          ${lp.prices && lp.prices.length ? `<div class="price-tags"><span style="font-size:11px;font-weight:700;color:var(--muted);">Giá soi thấy:</span> ${lp.prices.slice(0,5).map(pr => `<span class="price-tag">${esc(pr)}</span>`).join('')}</div>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;">
+            <span class="badge ${lp.hasForm?'badge-b2b':'badge-muted'}">${lp.hasForm ? '✅ Có Form đặt hàng' : '❌ Không có Form'}</span>
+            ${lp.hasZalo ? `<span class="badge badge-b2b2">💬 Có nút Zalo</span>` : ''}
+            ${lp.hasCart ? `<span class="badge badge-b2c">🛒 Giỏ hàng</span>` : ''}
+            ${lp.phones && lp.phones.length ? `<span class="badge badge-muted">📞 ${esc(lp.phones[0])}</span>` : ''}
+          </div>
+          <div style="font-size:11.5px;color:#4b5563;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">${esc(lp.snippet || '')}</div>
+          <div style="margin-top:auto;padding-top:8px;display:flex;gap:6px;">
+            <button class="btn-sm primary" onclick="openLpImage('${esc(lp.page_name).replace(/'/g,"\\'")}','${lp.screenshot}','${esc(lp.url)}')">🔍 Phóng to ảnh</button>
+            <a class="btn-sm amber" href="${esc(lp.url)}" target="_blank" rel="noopener">Mở trang gốc ↗</a>
+          </div>
+        </div>
+      </article>`).join('');
+
+    // 5. Content 30 Days
+    document.getElementById('complianceBox').innerHTML = `
+      <h3>🛡️ Quy Chuẩn Pháp Lý Nội Dung An Thái Hưng (GMP Thực Phẩm Codex · ISO 22000 · HACCP)</h3>
+      <p style="font-size:12.5px;color:#7f1d1d;">${esc(C.compliance.verdict)}</p>
+      <div class="compliance-grid">
+        ${C.compliance.facts.map(f => `<div class="comp-item"><strong style="color:#991b1b;">${esc(f.title)}</strong><div style="margin-top:4px;color:#374151;">${esc(f.desc)}</div></div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px;font-size:12px;">
+        <div class="comp-item"><strong>🚫 Từ cấm chạy Ads (dễ khóa TK):</strong><ul style="padding-left:16px;margin-top:4px;">${C.compliance.forbidden.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="comp-item" style="border-color:#bbf7d0;"><strong>✅ Góc đánh chuẩn thắng tuyệt đối:</strong><ul style="padding-left:16px;margin-top:4px;">${C.compliance.recommended.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>`;
+
+    let activePillar = 'all';
+    document.getElementById('contentPillarPills').innerHTML = `<button class="pill active" data-p="all">Tất cả 30 bài</button>` +
+      C.pillars.map(p => `<button class="pill" data-p="${p.id}">${esc(p.label)}</button>`).join('');
+    document.querySelectorAll('#contentPillarPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePillar = btn.dataset.p;
+        document.querySelectorAll('#contentPillarPills .pill').forEach(x => x.classList.toggle('active', x.dataset.p === activePillar));
+        renderContent30();
+      });
+    });
+
+    function renderContent30() {
+      const q = document.getElementById('contentSearch').value.trim().toLowerCase();
+      const wk = document.getElementById('contentWeek').value;
+      const list = C.posts.filter(p => {
+        if (activePillar !== 'all' && p.pillar !== activePillar) return false;
+        if (wk !== 'all' && String(p.week) !== wk) return false;
+        if (q && !`${p.title} ${p.hook} ${p.body} ${p.target}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('contentGrid').innerHTML = list.map(p => `
+        <article class="script-card">
+          <div class="script-top">
+            <span class="day-chip">Ngày ${p.d} · Tuần ${p.week}</span>
+            <span class="badge badge-b2b">${esc(p.pillarLabel)}</span>
+          </div>
+          <div class="script-title">${esc(p.title)}</div>
+          <div class="script-meta">🎯 <strong>Tệp nhắm tới:</strong> ${esc(p.target)}<br>📸 <strong>Gợi ý hình ảnh:</strong> ${esc(p.visual)}</div>
+          <div class="script-hook">⚡ Hook: ${esc(p.hook)}</div>
+          <div class="script-body">${esc(p.body)}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;">
+            <span style="font-size:11.5px;color:var(--primary);font-weight:700;">CTA: ${esc(p.cta)}</span>
+            <button class="btn-sm primary" onclick="copyContentPost(${p.d})">📋 Copy Bài Viết</button>
+          </div>
+        </article>`).join('');
+    }
+    window.copyContentPost = day => {
+      const p = C.posts.find(x => x.d === day);
+      if (p) copyText(`${p.title}\n\n${p.body}`);
+    };
+    document.getElementById('contentSearch').addEventListener('input', renderContent30);
+    document.getElementById('contentWeek').addEventListener('change', renderContent30);
+
+    // 6. Video Scripts 30 Days
+    let activeVidCat = 'all';
+    const vidCats = [
+      { id: 'all', label: 'Tất cả 30 kịch bản' },
+      { id: 'nha_may', label: '🏭 Quay Nhà Máy Thật' },
+      { id: 'vung_trong', label: '🌱 Vùng Trồng 251 ha' },
+      { id: 'rd_phap_ly', label: '🎓 R&D & Pháp Lý' },
+      { id: 'menu_tra', label: '🌿 8 Ngách Trà File 2' },
+      { id: 'b2b_chot_don', label: '🚀 B2B Chốt Đơn' },
+    ];
+    document.getElementById('vidCatPills').innerHTML = vidCats.map(c => `<button class="pill ${c.id==='all'?'active':''}" data-vc="${c.id}">${c.label}</button>`).join('');
+    document.querySelectorAll('#vidCatPills .pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeVidCat = btn.dataset.vc;
+        document.querySelectorAll('#vidCatPills .pill').forEach(x => x.classList.toggle('active', x.dataset.vc === activeVidCat));
+        renderVid30();
+      });
+    });
+
+    function renderVid30() {
+      const q = document.getElementById('vidSearch').value.trim().toLowerCase();
+      const wk = document.getElementById('vidWeek').value;
+      const list = V.filter(v => {
+        if (activeVidCat !== 'all' && v.cat !== activeVidCat) return false;
+        if (wk !== 'all' && String(v.week) !== wk) return false;
+        if (q && !`${v.title} ${v.hook3s} ${v.body} ${v.props} ${v.style}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('vidGrid').innerHTML = list.map(v => `
+        <article class="script-card">
+          <div class="script-top">
+            <span class="day-chip">Video #${v.d} · Tuần ${v.week} · ${esc(v.dur)}</span>
+            <span class="badge badge-b2c">${esc(v.catLabel)}</span>
+          </div>
+          <div class="script-title">${esc(v.title)}</div>
+          <div class="script-meta">🧠 <strong>Góc học từ thị trường:</strong> ${esc(v.style)}<br>🎬 <strong>Cảnh quay / Đạo cụ:</strong> ${esc(v.props)}</div>
+          <div class="script-hook">🔥 Hook 3 giây đầu: ${esc(v.hook3s)}</div>
+          <div class="script-body">${esc(v.body)}\n\n🎯 CTA cuối clip: ${esc(v.cta)}</div>
+          <div style="display:flex;justify-content:flex-end;margin-top:auto;">
+            <button class="btn-sm primary" onclick="copyVidScript(${v.d})">📋 Copy Kịch Bản</button>
+          </div>
+        </article>`).join('');
+    }
+    window.copyVidScript = d => {
+      const v = V.find(x => x.d === d);
+      if (v) copyText(`VIDEO #${v.d}: ${v.title} (${v.dur})\nĐạo cụ: ${v.props}\nHook 3s: ${v.hook3s}\n\n${v.body}\n\nCTA: ${v.cta}`);
+    };
+    document.getElementById('vidSearch').addEventListener('input', renderVid30);
+    document.getElementById('vidWeek').addEventListener('change', renderVid30);
+
+    // Initial Renders
+    renderAds();
+    renderPages();
+    renderContent30();
+    renderVid30();
+  </script>
+</body>
+</html>
